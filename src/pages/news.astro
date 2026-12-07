@@ -1,0 +1,23 @@
+---
+import NewsList from '../components/NewsList.astro'
+import PageHeader from '../components/PageHeader.astro'
+import Base from '../layouts/Base.astro'
+import { getNews } from '../lib/site'
+
+const news = await getNews()
+const years = [...new Set(news.map((n) => n.data.date.slice(0, 4)))]
+---
+
+<Base title="News" description="Awards, talks, papers and people news from the Vehicle Autonomy & Intelligence Lab.">
+  <PageHeader title="News" />
+  <div class="wrap space-y-16">
+    {
+      years.map((y) => (
+        <section aria-labelledby={`y${y}`}>
+          <h2 id={`y${y}`} class="mb-6 text-2xl tabular-nums">{y}</h2>
+          <NewsList items={news.filter((n) => n.data.date.startsWith(y))} />
+        </section>
+      ))
+    }
+  </div>
+</Base>

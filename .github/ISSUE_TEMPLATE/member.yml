@@ -1,0 +1,51 @@
+name: Add or update a member
+description: Add yourself or a new member to the People page. A pull request is drafted for you.
+title: 'Member: '
+labels: ['content:member']
+body:
+  - type: input
+    id: name_en
+    attributes:
+      label: Name (English)
+      placeholder: Gildong Hong
+    validations:
+      required: true
+  - type: input
+    id: name_ko
+    attributes:
+      label: Name (Korean)
+      placeholder: 홍길동
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options: [phd, integrated, ms, postdoc, intern, staff, alumni]
+    validations:
+      required: true
+  - type: input
+    id: cohort
+    attributes:
+      label: Cohort
+      placeholder: ME 27a
+  - type: input
+    id: email
+    attributes:
+      label: Email
+    validations:
+      required: true
+  - type: input
+    id: interests
+    attributes:
+      label: Research interests
+      description: Comma-separated.
+      placeholder: World Models, Reinforcement Learning
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Drag a square-ish portrait (JPG or PNG, at least 600 px) into this box.
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: 'One per line as kind: URL. Kinds: website, scholar, github, linkedin, cv.'

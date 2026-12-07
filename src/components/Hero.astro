@@ -1,0 +1,57 @@
+---
+import { getSite, href } from '../lib/site'
+import Header from './Header.astro'
+
+const site = await getSite()
+---
+
+<section class="relative isolate overflow-hidden bg-ink text-white" aria-labelledby="hero-title">
+  <canvas id="planner" class="absolute inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
+  <Header tone="dark" />
+  <div class="wrap flex min-h-[min(46rem,92svh)] flex-col pt-10 pb-6 sm:pt-16">
+    <div class="max-w-[46rem]">
+      <p class="text-sm font-semibold text-white/80">{site.university}, {site.department}</p>
+      <h1 id="hero-title" class="mt-4 text-[clamp(2.5rem,7vw,5.25rem)] leading-[0.98] font-black tracking-[-0.03em] text-white">
+        Vehicle Autonomy<br />&amp; Intelligence Lab
+      </h1>
+      <p class="ko mt-4 text-lg text-white/80">{site.name_ko}</p>
+      <p class="mt-6 max-w-[38rem] text-lg text-white/90">{site.tagline}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={href('/research/')} class="rounded-[3px] bg-marking px-5 py-3 text-base font-bold text-ink no-underline hover:bg-[#ffc829]">See our research</a>
+        <a href={href('/join/')} class="rounded-[3px] border border-white/50 px-5 py-3 text-base font-semibold text-white no-underline hover:border-white">Join the lab</a>
+      </div>
+    </div>
+
+    <div class="mt-auto flex items-end justify-between gap-4 pt-[clamp(11rem,30vh,17rem)] text-xs text-white/75">
+      <p id="planner-caption" class="max-w-[34rem]">
+        Live, in your browser: a sampling planner proposes <span id="planner-n">28</span> trajectories every 0.6 s,
+        drops the{' '}<span class="text-[#ff9f94]">ones that collide</span>, and follows the{' '}<span class="font-bold text-marking">cheapest</span>{' '}of the rest.
+      </p>
+      <button
+        id="planner-toggle"
+        type="button"
+        class="shrink-0 rounded-[3px] border border-white/40 px-3 py-1.5 font-semibold text-white hover:border-white"
+        aria-pressed="false">Pause</button
+      >
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startPlanner } from '../scripts/planner'
+
+  const canvas = document.getElementById('planner') as HTMLCanvasElement
+  const btn = document.getElementById('planner-toggle') as HTMLButtonElement
+  const sim = startPlanner(canvas)
+  const sync = () => {
+    const on = sim.isRunning()
+    btn.textContent = on ? 'Pause' : 'Play'
+    btn.setAttribute('aria-pressed', String(!on))
+  }
+  btn.addEventListener('click', () => {
+    if (sim.isRunning()) sim.pause()
+    else sim.play()
+    sync()
+  })
+  sync()
+</script>

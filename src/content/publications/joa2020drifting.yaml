@@ -1,0 +1,13 @@
+title: "A new control approach for automated drifting in consideration of the driving characteristics of an expert human driver"
+authors:
+  - "Eunhyek Joa"
+  - "et al."
+venue: "Control Engineering Practice 96:104293"
+venue_short: "CEP 2020"
+year: 2020
+type: journal
+pre_vail: true
+selected: true
+areas: [vehicle-dynamics-control]
+links:
+  paper: https://www.sciencedirect.com/science/article/pii/S0967066119302345

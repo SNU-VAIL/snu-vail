@@ -1,0 +1,55 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import { formatDate } from '../lib/site'
+
+interface Props {
+  items: CollectionEntry<'news'>[]
+}
+const { items } = Astro.props
+const KIND: Record<string, string> = {
+  award: 'Award',
+  people: 'People',
+  paper: 'Paper',
+  talk: 'Talk',
+  press: 'Press',
+  lab: 'Lab',
+}
+// Group consecutive items by month so the date shows once per month.
+const groups: { date: string; items: { entry: CollectionEntry<'news'>; Content: any }[] }[] = []
+for (const entry of items) {
+  const key = entry.data.date.slice(0, 7)
+  const { Content } = await render(entry)
+  const g = groups.at(-1)
+  if (g && g.date === key) g.items.push({ entry, Content })
+  else groups.push({ date: key, items: [{ entry, Content }] })
+}
+---
+
+<ol class="divide-y divide-line border-y border-line">
+  {
+    groups.map((g) => (
+      <li class="grid gap-x-8 gap-y-2 py-5 sm:grid-cols-[8rem_1fr]">
+        <time datetime={g.date} class="text-sm font-bold text-ink tabular-nums">
+          {formatDate(g.date)}
+        </time>
+        <ul class="space-y-3">
+          {g.items.map(({ entry, Content }) => (
+            <li class:list={['relative pl-4', entry.data.highlight ? 'font-medium text-ink' : '']}>
+              <span
+                aria-hidden="true"
+                class:list={[
+                  'absolute top-[0.55em] left-0 h-2 w-2 rounded-full',
+                  entry.data.highlight ? 'bg-marking' : 'bg-line',
+                ]}
+              />
+              <span class="sr-only">{KIND[entry.data.kind]}: </span>
+              <div class="prose-vail max-w-[70ch] [&_p]:m-0">
+                <Content />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ol>

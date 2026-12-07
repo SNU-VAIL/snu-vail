@@ -1,0 +1,36 @@
+---
+import PageHeader from '../../components/PageHeader.astro'
+import Base from '../../layouts/Base.astro'
+import { href } from '../../lib/site'
+
+const files = [
+  ['people.json', 'Members, roles, interests and contact'],
+  ['publications.json', 'Papers with authors, venues and links'],
+  ['news.json', 'News items, newest first by date'],
+  ['conferences.json', 'Tracked conferences and paper deadlines'],
+  ['research.json', 'Research areas, topics and figures'],
+]
+---
+
+<Base title="Open data" description="Machine-readable copies of the VAIL website content.">
+  <PageHeader
+    title="Open data"
+    intro="Everything on this site is generated from plain files in our GitHub repository. These are the same records as JSON, for scripts and AI agents."
+  />
+  <div class="wrap">
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        files.map(([f, d]) => (
+          <li class="flex flex-wrap items-baseline justify-between gap-2 py-4">
+            <a class="text-link font-semibold" href={href(`/data/${f}`)}>{f}</a>
+            <span class="text-muted">{d}</span>
+          </li>
+        ))
+      }
+      <li class="flex flex-wrap items-baseline justify-between gap-2 py-4">
+        <a class="text-link font-semibold" href={href('/llms.txt')}>llms.txt</a>
+        <span class="text-muted">A short guide to this site for language models</span>
+      </li>
+    </ul>
+  </div>
+</Base>

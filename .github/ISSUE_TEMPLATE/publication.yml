@@ -1,0 +1,68 @@
+name: Add publication
+description: Add a paper to the Publications page. A pull request is drafted for you.
+title: 'Paper: '
+labels: ['content:publication']
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: textarea
+    id: authors
+    attributes:
+      label: Authors
+      description: One per line, in order. Write names exactly as on the People page so lab members are underlined. Add * for equal contribution.
+      placeholder: |
+        Myeonggeun Jun
+        Eunhyek Joa
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+      placeholder: 65th IEEE Conference on Decision and Control (CDC), Hawaii, USA
+    validations:
+      required: true
+  - type: input
+    id: venue_short
+    attributes:
+      label: Short venue
+      placeholder: CDC 2026
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      placeholder: '2026'
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [conference, journal, preprint, workshop, thesis]
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: [published, accepted, under-review]
+    validations:
+      required: true
+  - type: dropdown
+    id: areas
+    attributes:
+      label: Research areas
+      multiple: true
+      options: [autonomy-behaviors, reinforcement-learning, vision-language-action, perception, vehicle-dynamics-control]
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: 'One per line as kind: URL. Kinds: paper, arxiv, code, project, video, doi.'
+      placeholder: |
+        arxiv: https://arxiv.org/abs/2601.00000
+        code: https://github.com/SNU-VAIL/...

@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/overpass/wght.css';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+/*
+ * VAIL design tokens.
+ *
+ * The palette comes from the road: SNU navy as the asphalt/ink, lane-marking
+ * amber as the single accent, and a cool concrete grey for surfaces. Amber is
+ * never used for text on light backgrounds (contrast); it marks things.
+ */
+@theme {
+  --color-ink: #0e1a45; /* SNU navy, headings and the hero road */
+  --color-ink-2: #1c2c66; /* navy for hover / secondary fills */
+  --color-link: #1f43a8; /* readable link blue on white */
+  --color-body: #1f2633; /* running text */
+  --color-muted: #586174; /* secondary text, 6.1:1 on paper */
+  --color-paper: #f3f5f8; /* page background */
+  --color-surface: #ffffff;
+  --color-line: #d6dbe3;
+  --color-marking: #f2b300; /* lane marking amber */
+  --color-rollout: #8fb0ff; /* candidate trajectories */
+  --color-alert: #b3261e; /* deadlines within two weeks */
+
+  --font-sans: 'Overpass Variable', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --font-ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+
+  /* Type scale: 1.25 ratio on a 17px body. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.625rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.0625rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.5625rem;
+  --text-3xl--line-height: 1.08;
+  --text-4xl: 3.1875rem;
+  --text-4xl--line-height: 1.02;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :lang(ko),
+  .ko {
+    font-family: var(--font-ko);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marking);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-marking);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* The lane line: a dashed rule used once per page under the title. */
+  .lane {
+    height: 4px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-marking) 0 28px,
+      transparent 28px 48px
+    );
+  }
+
+  .text-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Markdown bodies */
+  .prose-vail {
+    max-width: 68ch;
+  }
+  .prose-vail p {
+    margin-block: 0 1em;
+  }
+  .prose-vail h2 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    margin-block: 2em 0.6em;
+  }
+  .prose-vail a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-vail strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .prose-vail ul {
+    list-style: disc;
+    padding-left: 1.2em;
+    margin-block: 0 1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

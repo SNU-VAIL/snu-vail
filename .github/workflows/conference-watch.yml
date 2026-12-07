@@ -1,0 +1,38 @@
+name: Conference watch
+
+# Weekly: lists conferences whose next edition is missing or whose dates are
+# still TBA, and keeps a single open issue up to date with that list.
+on:
+  schedule:
+    - cron: '0 0 * * 1' # Monday 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/conference-watch.mjs --markdown > report.md
+      - name: Open or update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Conference list needs updates"
+          gh label create conferences --color F2B300 --description "Upcoming conferences page" 2>/dev/null || true
+          num=$(gh issue list --label conferences --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if grep -q "Nothing to update" report.md; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "All conferences are up to date."; fi
+          elif [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --label conferences --body-file report.md
+          fi

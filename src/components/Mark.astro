@@ -1,0 +1,20 @@
+---
+/**
+ * VAIL mark: an ego vehicle with three candidate rollouts, the chosen one in
+ * lane-marking amber. Same drawing as public/favicon.svg.
+ */
+interface Props {
+  size?: number
+  tone?: 'light' | 'dark'
+  class?: string
+}
+const { size = 28, tone = 'dark', class: cls } = Astro.props
+const ink = tone === 'dark' ? 'var(--color-ink)' : '#ffffff'
+---
+
+<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" class={cls}>
+  <path d="M9 16 C 16 16, 20 6, 29 5" fill="none" stroke={ink} stroke-width="2.2" stroke-linecap="round" opacity="0.45"></path>
+  <path d="M9 16 C 16 16, 20 26, 29 27" fill="none" stroke={ink} stroke-width="2.2" stroke-linecap="round" opacity="0.45"></path>
+  <path d="M9 16 C 16 16, 21 16, 29 16" fill="none" stroke="var(--color-marking)" stroke-width="3.2" stroke-linecap="round"></path>
+  <rect x="2" y="12" width="9" height="8" rx="2" fill={ink}></rect>
+</svg>

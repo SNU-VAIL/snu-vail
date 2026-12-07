@@ -1,0 +1,13 @@
+title: "Approximate solution of stochastic infinite horizon optimal control problems for constrained linear uncertain systems"
+authors:
+  - "Eunhyek Joa"
+  - "Francesco Borrelli"
+venue: "IEEE Transactions on Automatic Control"
+venue_short: "TAC 2025"
+year: 2025
+type: journal
+pre_vail: true
+selected: true
+areas: [autonomy-behaviors]
+links:
+  paper: https://ieeexplore.ieee.org/abstract/document/10963721

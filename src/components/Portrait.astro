@@ -1,0 +1,40 @@
+---
+import { Picture } from 'astro:assets'
+import type { Person } from '../lib/site'
+
+interface Props {
+  person: Person
+  widths: number[]
+  sizes: string
+  class?: string
+  aspect?: string
+}
+const { person, widths, sizes, class: cls, aspect = '1 / 1' } = Astro.props
+const { photo, photo_position, name } = person.data
+const initials = name.en
+  .split(' ')
+  .map((w) => w[0])
+  .join('')
+---
+
+{
+  photo ? (
+    <Picture
+      src={photo}
+      alt={`Portrait of ${name.en}`}
+      widths={widths}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      class:list={['w-full bg-line object-cover', cls]}
+      style={`aspect-ratio:${aspect};object-position:${photo_position}`}
+    />
+  ) : (
+    <div
+      class:list={['flex w-full items-center justify-center bg-ink text-2xl font-black text-white', cls]}
+      style={`aspect-ratio:${aspect}`}
+      aria-hidden="true"
+    >
+      {initials}
+    </div>
+  )
+}

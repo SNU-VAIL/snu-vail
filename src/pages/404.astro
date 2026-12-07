@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'
+import { href } from '../lib/site'
+---
+
+<Base title="Page not found">
+  <div class="wrap py-24">
+    <h1 class="text-3xl">This page isn't on the map</h1>
+    <p class="mt-4 max-w-[50ch] text-lg text-muted">
+      The address may have changed when the site moved from Google Sites. Try the <a class="text-link" href={href('/')}>home page</a>.
+    </p>
+  </div>
+</Base>

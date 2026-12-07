@@ -1,0 +1,52 @@
+# Site-wide text and settings. Every key here is used by at least one page.
+# Schema: src/content.config.ts (collection "settings").
+
+name: Vehicle Autonomy & Intelligence Lab
+short_name: VAIL
+name_ko: 자율주행 및 차량 지능 연구실
+university: Seoul National University
+department: Department of Mechanical Engineering
+# Where the site lives. Used for canonical URLs, sitemap and llms.txt.
+url: https://snu-vail.github.io
+
+tagline: Autonomous driving and vehicle control that work safely on real cars, scale to new roads and cities, and use energy efficiently.
+
+about:
+  en: >-
+    We develop theoretical and algorithmic methods for the fundamental
+    challenges in vehicle autonomy and the physical intelligence of vehicles
+    and mobile robots, toward safer, human-centric and energy-efficient
+    mobility at scale.
+  ko: >-
+    자율주행 및 차량 지능 연구실은 자율주행 시스템과 차량 제어 시스템이
+    실제 차량에서 안전하게 작동하고, 새로운 도로와 도시로 확장 가능하며,
+    에너지 효율적인 것을 목표로 합니다.
+
+# The four research fields listed on the home page.
+focus:
+  - title: Vehicle Autonomy
+    detail: Closed-loop behavior and motion planning with real-vehicle validation.
+    area: autonomy-behaviors
+  - title: Vision-Language-Action Models
+    detail: VLA models for decision making.
+    area: vision-language-action
+  - title: Vehicle Dynamics and Control
+    detail: Chassis control and vehicle control at the limits.
+    area: vehicle-dynamics-control
+  - title: Mobile Robotics
+    detail: Physical intelligence beyond the car.
+
+poster_url: https://docs.google.com/presentation/d/1AnORlOhOV014hzADN0-2PfqsoBTNJa_AgFjU4_BQKVg/edit?usp=sharing
+
+sponsors:
+  - Hyundai Motor Company
+  - Korea Transportation Safety Authority (한국교통안전공단)
+  - SUM
+  - Gyeonggi Province (경기도)
+  - Kakao Mobility
+
+contact:
+  email: eunhyekj@snu.ac.kr
+  address: Department of Mechanical Engineering, Seoul National University, 1 Gwanak-ro, Gwanak-gu, Seoul 08826, Korea
+
+github: https://github.com/SNU-VAIL

@@ -1,0 +1,16 @@
+title: "Predictive control for autonomous driving with uncertain, multimodal predictions"
+authors:
+  - "S. H. Nair*"
+  - "H. Lee*"
+  - "Eunhyek Joa*"
+  - "et al."
+venue: "IEEE Transactions on Control Systems Technology 33(4):1178–1192"
+venue_short: "TCST 2024"
+year: 2024
+type: journal
+pre_vail: true
+selected: true
+areas: [autonomy-behaviors]
+note: "* equal contribution"
+links:
+  paper: https://ieeexplore.ieee.org/abstract/document/10681643

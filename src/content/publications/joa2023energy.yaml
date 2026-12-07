@@ -1,0 +1,15 @@
+title: "Energy-efficient lane changes planning and control for connected autonomous vehicles on urban roads"
+authors:
+  - "Eunhyek Joa*"
+  - "H. Lee*"
+  - "et al."
+venue: "IEEE Intelligent Vehicles Symposium (IV)"
+venue_short: "IV 2023"
+year: 2023
+type: conference
+pre_vail: true
+selected: true
+areas: [autonomy-behaviors]
+note: "* equal contribution"
+links:
+  paper: https://ieeexplore.ieee.org/abstract/document/10186574

@@ -1,0 +1,14 @@
+title: "Energy-efficient predictive control for connected, automated driving under localization uncertainty"
+authors:
+  - "Eunhyek Joa"
+  - "Eric Yongkeun Choi"
+  - "Francesco Borrelli"
+venue: "IEEE Transactions on Intelligent Vehicles"
+venue_short: "T-IV 2024"
+year: 2024
+type: journal
+pre_vail: true
+selected: true
+areas: [autonomy-behaviors]
+links:
+  paper: https://ieeexplore.ieee.org/abstract/document/10634802

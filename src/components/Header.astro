@@ -1,0 +1,82 @@
+---
+import { href } from '../lib/site'
+import Mark from './Mark.astro'
+
+interface Props {
+  tone?: 'light' | 'dark'
+}
+const { tone = 'light' } = Astro.props
+const nav = [
+  { label: 'Research', path: '/research/' },
+  { label: 'People', path: '/people/' },
+  { label: 'Publications', path: '/publications/' },
+  { label: 'News', path: '/news/' },
+  { label: 'Conferences', path: '/conferences/' },
+  { label: 'Join', path: '/join/' },
+]
+const here = Astro.url.pathname
+const isHere = (p: string) => here === href(p) || here.startsWith(href(p))
+const dark = tone === 'dark'
+---
+
+<header class:list={['relative z-20', dark ? 'text-white' : 'border-b border-line bg-surface text-ink']}>
+  <div class="wrap flex h-16 items-center justify-between gap-6">
+    <a href={href('/')} class="flex items-center gap-2.5 no-underline" aria-label="VAIL home">
+      <Mark size={30} tone={dark ? 'light' : 'dark'} />
+      <span class="text-[1.375rem] leading-none font-black tracking-[-0.02em]">VAIL</span>
+      <span class:list={['hidden text-xs leading-tight sm:block', dark ? 'text-white/70' : 'text-muted']}>
+        Seoul National<br />University
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((n) => (
+            <li>
+              <a
+                href={href(n.path)}
+                aria-current={isHere(n.path) ? 'page' : undefined}
+                class:list={[
+                  'relative block px-3 py-2 text-sm font-semibold no-underline',
+                  dark ? 'text-white/85 hover:text-white' : 'text-body hover:text-ink',
+                  'aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[3px] aria-[current=page]:after:h-[3px] aria-[current=page]:after:bg-marking',
+                ]}
+              >
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <details class="group md:hidden">
+      <summary
+        class:list={[
+          'flex cursor-pointer list-none items-center gap-2 rounded px-2 py-1.5 text-sm font-semibold [&::-webkit-details-marker]:hidden',
+          dark ? 'text-white' : 'text-ink',
+        ]}
+      >
+        <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav aria-label="Main" class="absolute inset-x-0 top-16 border-b border-line bg-surface shadow-[0_12px_24px_-12px_rgb(14_26_69/0.35)]">
+        <ul class="wrap py-2">
+          {
+            nav.map((n) => (
+              <li>
+                <a
+                  href={href(n.path)}
+                  aria-current={isHere(n.path) ? 'page' : undefined}
+                  class="block border-l-[3px] border-transparent py-3 pl-3 text-base font-semibold text-ink no-underline aria-[current=page]:border-marking"
+                >
+                  {n.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

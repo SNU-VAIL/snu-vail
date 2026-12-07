@@ -1,0 +1,59 @@
+name: Content from issue
+
+# Turns a filled-in issue form (news, publication, member) into a pull request
+# that adds the matching file under src/content/. A maintainer reviews and merges.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: content-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  draft:
+    # Only lab members and collaborators: the issue body becomes repository content.
+    if: >-
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
+      (contains(github.event.issue.labels.*.name, 'content:news') ||
+      contains(github.event.issue.labels.*.name, 'content:publication') ||
+      contains(github.event.issue.labels.*.name, 'content:member'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Write the content file
+        id: write
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: node scripts/issue-to-content.mjs
+      - run: npm run check
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          branch="content/issue-$N"
+          git config user.name "vail-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add src/content src/assets
+          git commit -m "content: $TITLE (closes #$N)"
+          git push --force origin "$branch"
+          if ! gh pr view "$branch" >/dev/null 2>&1; then
+            gh pr create --head "$branch" --title "content: $TITLE" \
+              --body "Drafted from #$N by the content-from-issue workflow. Check the preview artifact of the **Check** run, then merge. Closes #$N."
+          fi
+          gh issue comment "$N" --body "Drafted a pull request from this issue: $(gh pr view "$branch" --json url --jq .url)"

@@ -1,0 +1,33 @@
+name: Add news
+description: Post a news item on the home page and the News page. A pull request is drafted for you.
+title: 'News: '
+labels: ['content:news']
+body:
+  - type: input
+    id: date
+    attributes:
+      label: Month
+      description: YYYY-MM, or YYYY-MM-DD if the exact day matters.
+      placeholder: 2026-12
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [award, paper, talk, people, press, lab]
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: Text
+      description: One or two sentences in English. Markdown links work, e.g. [CDC 2026](https://cdc2026.ieeecss.org/).
+    validations:
+      required: true
+  - type: checkboxes
+    id: highlight
+    attributes:
+      label: Highlight
+      options:
+        - label: Mark this item with the amber dot (awards, major results)
