@@ -69,11 +69,15 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
   const css = getComputedStyle(document.documentElement)
   const col = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
   const C = {
-    bg: col('--color-ink', '#0e1a45'),
-    road: '#16255c',
-    marking: col('--color-marking', '#f2b300'),
-    rollout: col('--color-rollout', '#8fb0ff'),
-    reject: '#ff7a6b',
+    bg: col('--color-figure', '#f3f4f6'),
+    road: col('--color-road', '#e2e5ea'),
+    edge: col('--color-road-edge', '#aab1bd'),
+    dash: '#ffffff',
+    agentFill: '#ffffff',
+    agentStroke: col('--color-agent', '#7d8594'),
+    marking: col('--color-accent', '#2741d4'),
+    rollout: col('--color-rollout', '#97a0b2'),
+    reject: col('--color-reject', '#de8277'),
   }
 
   let W = 0
@@ -88,19 +92,27 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
   let sinceReplan = REPLAN
   let agents: Agent[] = []
 
+  /** True if a vehicle at (s, d) would sit within `gap` metres of another one in the same lane. */
+  function crowded(s: number, d: number, self: Agent | null, gap = 16) {
+    return agents.some((b) => b !== self && Math.abs(b.d - d) < 1 && Math.abs(b.s - s) < gap)
+  }
+
   function spawnAgents() {
-    agents = []
-    for (let i = 0; i < 9; i++) {
-      agents.push({
+    // A slow truck just ahead of the ego, so the first plan has a reason to change lanes.
+    agents = [{ s: ego.s + 26, d: 0, v: 6.5, len: 8.5, wid: 2.4 }]
+    for (let i = 1, tries = 0; i < 9 && tries < 200; tries++) {
+      const truck = i % 4 === 0
+      const a: Agent = {
         s: ego.s + rand(-20, 160),
-        d: LANES[i % 3] + rand(-0.2, 0.2),
-        v: i % 4 === 0 ? rand(6, 8) : rand(9, 13),
-        len: i % 4 === 0 ? 8.5 : 4.6,
-        wid: i % 4 === 0 ? 2.4 : 1.9,
-      })
+        d: LANES[i % 3],
+        v: truck ? rand(6, 8) : rand(9, 13),
+        len: truck ? 8.5 : 4.6,
+        wid: truck ? 2.4 : 1.9,
+      }
+      if (crowded(a.s, a.d, null) || (Math.abs(a.d - ego.d) < 1 && Math.abs(a.s - ego.s) < 12)) continue
+      agents.push(a)
+      i++
     }
-    // Keep a slow vehicle just ahead of the ego so the first plan has a reason to change lanes.
-    agents[0] = { s: ego.s + 26, d: 0, v: 6.5, len: 8.5, wid: 2.4 }
   }
 
   function resize() {
@@ -110,7 +122,7 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
     H = r.height
     canvas.width = Math.round(W * dpr)
     canvas.height = Math.round(H * dpr)
-    ppm = W < 700 ? 8 : Math.max(7, Math.min(11, W / 105))
+    ppm = W < 700 ? 8 : Math.max(8, Math.min(12, W / 100))
   }
 
   // ------------------------------------------------------------ planning
@@ -211,14 +223,14 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
         a.d = LANES[Math.floor(rand(0, 3))]
         a.v = a.len > 6 ? rand(6, 8) : rand(9, 13)
         // Don't respawn on top of another vehicle.
-        if (agents.some((b) => b !== a && Math.abs(b.d - a.d) < 1 && Math.abs(b.s - a.s) < 14)) a.s += 20
+        for (let k = 0; k < 20 && crowded(a.s, a.d, a); k++) a.s += behind ? 18 : -18
       }
     }
   }
 
   // ------------------------------------------------------------ drawing
-  const originX = () => W * (W < 700 ? 0.18 : 0.3)
-  const roadY = () => H * (W < 700 ? 0.8 : 0.76)
+  const originX = () => W * (W < 700 ? 0.14 : 0.2)
+  const roadY = () => H * 0.5
 
   /** Frenet (s, d) -> screen px. Positive d is to the left of travel (up). */
   function toScreen(s: number, d: number): [number, number] {
@@ -266,14 +278,16 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
     ctx.fill()
 
     // Edges and lane dividers
-    ctx.lineWidth = 1.5
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)'
+    ctx.lineWidth = 1.25
+    ctx.strokeStyle = C.edge
     for (const d of [edge, -edge]) {
       path(strip(d, s0, s1))
       ctx.stroke()
     }
     ctx.setLineDash([3 * ppm, 6 * ppm])
     ctx.lineDashOffset = (ego.s * ppm) % (9 * ppm)
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = C.dash
     for (const d of [LANE_W / 2, -LANE_W / 2]) {
       path(strip(d, s0, s1))
       ctx.stroke()
@@ -282,7 +296,7 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
 
     // Other vehicles' predicted paths
     ctx.lineWidth = 1
-    ctx.strokeStyle = 'rgba(255,255,255,0.18)'
+    ctx.strokeStyle = hexA(C.agentStroke, 0.35)
     for (const a of agents) {
       path([
         [a.s, a.d],
@@ -296,14 +310,14 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
       if (c === plan) continue
       path(c.pts)
       ctx.lineWidth = 1.2
-      ctx.strokeStyle = c.ok ? hexA(C.rollout, 0.38) : hexA(C.reject, 0.28)
+      ctx.strokeStyle = c.ok ? hexA(C.rollout, 0.55) : hexA(C.reject, 0.4)
       ctx.stroke()
     }
     // Chosen plan, remaining part
     if (plan && plan.pts.length) {
       const from = Math.min(plan.pts.length - 2, Math.floor(planT / DT))
       path([[ego.s, ego.d], ...plan.pts.slice(from + 1)])
-      ctx.lineWidth = 3
+      ctx.lineWidth = 2.5
       ctx.strokeStyle = C.marking
       ctx.stroke()
       ctx.fillStyle = C.marking
@@ -311,13 +325,13 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
         if (k <= from) continue
         const [x, y] = toScreen(...plan.pts[k])
         ctx.beginPath()
-        ctx.arc(x, y, 3, 0, Math.PI * 2)
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2)
         ctx.fill()
       }
     }
 
     // Vehicles
-    for (const a of agents) box(a.s, a.d, a.len, a.wid, 'rgba(255,255,255,0.10)', 'rgba(255,255,255,0.75)')
+    for (const a of agents) box(a.s, a.d, a.len, a.wid, C.agentFill, C.agentStroke)
     box(ego.s, ego.d, 4.6, 1.9, C.marking, C.marking)
   }
 
@@ -329,7 +343,7 @@ export function startPlanner(canvas: HTMLCanvasElement, opts: { onStats?: (n: nu
     ctx.rotate(-th)
     ctx.fillStyle = fill
     ctx.strokeStyle = stroke
-    ctx.lineWidth = 1.5
+    ctx.lineWidth = 1.25
     ctx.beginPath()
     ctx.roundRect((-len / 2) * ppm, (-wid / 2) * ppm, len * ppm, wid * ppm, 0.35 * ppm)
     ctx.fill()

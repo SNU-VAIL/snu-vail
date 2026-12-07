@@ -25,8 +25,8 @@ const earlier = byYear(pubs.filter((p) => p.data.pre_vail))
   <div class="wrap">
     {
       lab.map(([year, list]) => (
-        <section class="grid gap-x-8 sm:grid-cols-[8rem_1fr]" aria-labelledby={`y${year}`}>
-          <h2 id={`y${year}`} class="pt-5 text-xl tabular-nums">{year}</h2>
+        <section class="grid gap-x-8 border-t border-line sm:grid-cols-[15rem_1fr]" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`} class="pt-5 text-base text-muted">{year}</h2>
           <ul class="divide-y divide-line">
             {list.map((p) => <PubItem pub={p} members={members} />)}
           </ul>
@@ -37,12 +37,12 @@ const earlier = byYear(pubs.filter((p) => p.data.pre_vail))
     {
       earlier.length > 0 && (
         <>
-          <h2 class="mt-20 text-2xl">Before VAIL</h2>
+          <h2 class="mt-28 text-2xl font-normal">Before VAIL</h2>
           <p class="mt-2 max-w-[60ch] text-muted">Selected earlier work by Prof. Joa, at UC Berkeley and SNU.</p>
-          <div class="mt-6 border-t border-line">
+          <div class="mt-8">
             {earlier.map(([year, list]) => (
-              <section class="grid gap-x-8 border-b border-line sm:grid-cols-[8rem_1fr]" aria-labelledby={`e${year}`}>
-                <h3 id={`e${year}`} class="pt-5 text-lg tabular-nums">{year}</h3>
+              <section class="grid gap-x-8 border-t border-line sm:grid-cols-[15rem_1fr]" aria-labelledby={`e${year}`}>
+                <h3 id={`e${year}`} class="pt-5 text-base text-muted">{year}</h3>
                 <ul class="divide-y divide-line">
                   {list.map((p) => <PubItem pub={p} members={members} />)}
                 </ul>

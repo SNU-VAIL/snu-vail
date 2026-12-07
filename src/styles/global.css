@@ -1,57 +1,60 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/overpass/wght.css';
-@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
+@import '@fontsource/ibm-plex-sans-kr/400.css';
+@import '@fontsource/ibm-plex-sans-kr/500.css';
+@import '@fontsource/ibm-plex-sans-kr/600.css';
 
 /*
  * VAIL design tokens.
  *
- * The palette comes from the road: SNU navy as the asphalt/ink, lane-marking
- * amber as the single accent, and a cool concrete grey for surfaces. Amber is
- * never used for text on light backgrounds (contrast); it marks things.
+ * Restraint first: white pages, black type, hairlines, and one accent taken
+ * from SNU's institutional blue. The lab's own figures and photos carry the
+ * visuals. IBM Plex Sans has a matching Korean cut, so English and Korean set
+ * in one family.
  */
 @theme {
-  --color-ink: #0e1a45; /* SNU navy, headings and the hero road */
-  --color-ink-2: #1c2c66; /* navy for hover / secondary fills */
-  --color-link: #1f43a8; /* readable link blue on white */
-  --color-body: #1f2633; /* running text */
-  --color-muted: #586174; /* secondary text, 6.1:1 on paper */
-  --color-paper: #f3f5f8; /* page background */
-  --color-surface: #ffffff;
-  --color-line: #d6dbe3;
-  --color-marking: #f2b300; /* lane marking amber */
-  --color-rollout: #8fb0ff; /* candidate trajectories */
+  --color-ink: #000000; /* headings */
+  --color-body: #24262b; /* running text */
+  --color-muted: #646a75; /* secondary text, 5.6:1 on white */
+  --color-line: #e3e5e9; /* hairlines */
+  --color-figure: #f3f4f6; /* figure backgrounds */
+  --color-snu: #0f0f70; /* SNU Blue, institutional */
+  --color-accent: #2741d4; /* links, chosen trajectory */
   --color-alert: #b3261e; /* deadlines within two weeks */
 
-  --font-sans: 'Overpass Variable', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
-  --font-ko: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  /* planner figure */
+  --color-road: #e2e5ea;
+  --color-road-edge: #aab1bd;
+  --color-agent: #7d8594;
+  --color-rollout: #97a0b2;
+  --color-reject: #de8277;
 
-  /* Type scale: 1.25 ratio on a 17px body. */
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans KR', system-ui, sans-serif;
+
   --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.4;
+  --text-xs--line-height: 1.45;
   --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.5;
+  --text-sm--line-height: 1.55;
   --text-base: 1.0625rem;
-  --text-base--line-height: 1.6;
-  --text-lg: 1.3125rem;
-  --text-lg--line-height: 1.45;
-  --text-xl: 1.625rem;
-  --text-xl--line-height: 1.25;
-  --text-2xl: 2.0625rem;
-  --text-2xl--line-height: 1.15;
-  --text-3xl: 2.5625rem;
-  --text-3xl--line-height: 1.08;
-  --text-4xl: 3.1875rem;
-  --text-4xl--line-height: 1.02;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: #ffffff;
     color: var(--color-body);
     font-family: var(--font-sans);
-    font-size: 100%;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
   }
   body {
     font-size: var(--text-base);
@@ -67,67 +70,75 @@
   h2,
   h3 {
     color: var(--color-ink);
-    font-weight: 800;
+    font-weight: 500;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
   :lang(ko),
   .ko {
-    font-family: var(--font-ko);
-    letter-spacing: -0.01em;
+    font-family: 'IBM Plex Sans KR', var(--font-sans);
     word-break: keep-all;
   }
   a {
     color: inherit;
+    text-decoration: none;
   }
   :focus-visible {
-    outline: 3px solid var(--color-marking);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-    border-radius: 2px;
   }
   ::selection {
-    background: var(--color-marking);
-    color: var(--color-ink);
+    background: #dbe1ff;
   }
 }
 
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 74rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
   @media (min-width: 640px) {
     .wrap {
-      padding-inline: 1.5rem;
+      padding-inline: 2rem;
     }
   }
 
-  /* The lane line: a dashed rule used once per page under the title. */
-  .lane {
-    height: 4px;
-    width: 100%;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--color-marking) 0 28px,
-      transparent 28px 48px
-    );
+  /* Section with its heading in a left column on wide screens. */
+  .section {
+    display: grid;
+    gap: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .section {
+      grid-template-columns: 15rem 1fr;
+      gap: 3rem;
+    }
+  }
+  .section-title {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 500;
+    color: var(--color-ink);
+    letter-spacing: 0;
   }
 
   .text-link {
-    color: var(--color-link);
+    color: var(--color-accent);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
   }
   .text-link:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
   }
 
-  /* Markdown bodies */
   .prose-vail {
-    max-width: 68ch;
+    max-width: 66ch;
   }
   .prose-vail p {
     margin-block: 0 1em;
@@ -138,18 +149,14 @@
     margin-block: 2em 0.6em;
   }
   .prose-vail a {
-    color: var(--color-link);
+    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
   }
   .prose-vail strong {
     color: var(--color-ink);
-    font-weight: 700;
-  }
-  .prose-vail ul {
-    list-style: disc;
-    padding-left: 1.2em;
-    margin-block: 0 1em;
+    font-weight: 600;
   }
 }
 

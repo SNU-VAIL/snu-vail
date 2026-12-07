@@ -25,7 +25,7 @@ const bySeason = seasons.map((s) => ({
     {
       bySeason.map(({ season, items }) => (
         <section aria-labelledby={`s-${seasonKey(season)}`}>
-          <h2 id={`s-${seasonKey(season)}`} class="text-2xl">{season}</h2>
+          <h2 id={`s-${seasonKey(season)}`} class="text-xl font-normal">{season}</h2>
           <div class="mt-6 overflow-x-auto">
             <table class="w-full min-w-[44rem] table-fixed border-collapse text-left text-sm">
               <colgroup>
@@ -36,19 +36,19 @@ const bySeason = seasons.map((s) => ({
                 <col class="w-[22%]" />
               </colgroup>
               <thead>
-                <tr class="border-b-2 border-ink text-ink">
-                  <th scope="col" class="py-2 pr-4 font-bold">Conference</th>
-                  <th scope="col" class="py-2 pr-4 font-bold">Field</th>
-                  <th scope="col" class="py-2 pr-4 font-bold">Dates</th>
-                  <th scope="col" class="py-2 pr-4 font-bold">Location</th>
-                  <th scope="col" class="py-2 font-bold">Paper deadline</th>
+                <tr class="border-b border-ink text-muted">
+                  <th scope="col" class="py-2 pr-4 font-normal">Conference</th>
+                  <th scope="col" class="py-2 pr-4 font-normal">Field</th>
+                  <th scope="col" class="py-2 pr-4 font-normal">Dates</th>
+                  <th scope="col" class="py-2 pr-4 font-normal">Location</th>
+                  <th scope="col" class="py-2 font-normal">Paper deadline</th>
                 </tr>
               </thead>
               <tbody>
                 {items.map((c) => (
                   <tr class="border-b border-line align-top" data-end={c.data.event_end ?? c.data.event_start ?? ''}>
-                    <th scope="row" class="py-3 pr-4 font-bold text-ink">
-                      <a href={c.data.url} class="text-base hover:underline">
+                    <th scope="row" class="py-3 pr-4 font-medium text-ink">
+                      <a href={c.data.url} class="text-base hover:text-accent">
                         {c.data.name} {c.data.year}
                       </a>
                     </th>
@@ -60,7 +60,7 @@ const bySeason = seasons.map((s) => ({
                         <>
                           <span>{formatDate(c.data.paper_deadline)}</span>
                           {c.data.deadline_tz && <span class="text-muted"> ({c.data.deadline_tz})</span>}
-                          <span class="countdown ml-2 font-semibold" data-deadline={c.data.paper_deadline} />
+                          <span class="countdown ml-2" data-deadline={c.data.paper_deadline} />
                         </>
                       ) : (
                         <span class="text-muted">TBA</span>
@@ -91,11 +91,11 @@ const bySeason = seasons.map((s) => ({
     const n = days(el.dataset.deadline!)
     if (n < 0) {
       el.textContent = 'closed'
-      el.classList.add('text-muted', 'font-normal')
+      el.classList.add('text-muted')
     } else {
       el.textContent = n === 0 ? 'today' : `in ${n} day${n === 1 ? '' : 's'}`
       if (n <= 14) el.classList.add('text-alert')
-      else el.classList.add('text-ink')
+      else el.classList.add('text-accent')
     }
   })
 </script>

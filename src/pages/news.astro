@@ -10,12 +10,14 @@ const years = [...new Set(news.map((n) => n.data.date.slice(0, 4)))]
 
 <Base title="News" description="Awards, talks, papers and people news from the Vehicle Autonomy & Intelligence Lab.">
   <PageHeader title="News" />
-  <div class="wrap space-y-16">
+  <div class="wrap space-y-20">
     {
       years.map((y) => (
-        <section aria-labelledby={`y${y}`}>
-          <h2 id={`y${y}`} class="mb-6 text-2xl tabular-nums">{y}</h2>
-          <NewsList items={news.filter((n) => n.data.date.startsWith(y))} />
+        <section class="section" aria-labelledby={`y${y}`}>
+          <h2 id={`y${y}`} class="section-title">{y}</h2>
+          <div class="-mt-4">
+            <NewsList items={news.filter((n) => n.data.date.startsWith(y))} />
+          </div>
         </section>
       ))
     }

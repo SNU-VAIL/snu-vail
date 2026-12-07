@@ -20,8 +20,8 @@ const primary = d.links.paper ?? d.links.doi ?? d.links.arxiv ?? d.links.project
 ---
 
 <li id={pub.id} class="py-5">
-  <p class="text-base leading-snug font-bold text-ink">
-    {primary ? <a href={primary} class="hover:underline">{d.title}</a> : d.title}
+  <p class="text-base leading-snug font-medium text-ink">
+    {primary ? <a href={primary} class="hover:text-accent">{d.title}</a> : d.title}
   </p>
   <p class="mt-1.5 text-sm text-body">
     {
@@ -30,7 +30,7 @@ const primary = d.links.paper ?? d.links.doi ?? d.links.arxiv ?? d.links.project
         const mine = members.has(bare)
         return (
           <>
-            {mine ? <span class="font-semibold text-ink underline decoration-marking decoration-2 underline-offset-[3px]">{a}</span> : a}
+            {mine ? <span class="text-ink underline decoration-1 underline-offset-[3px]">{a}</span> : a}
             {i < d.authors.length - 1 ? ', ' : ''}
           </>
         )
@@ -38,8 +38,8 @@ const primary = d.links.paper ?? d.links.doi ?? d.links.arxiv ?? d.links.project
     }
   </p>
   <p class="mt-1 text-sm text-muted">
-    <span class="italic">{d.venue}</span>, {d.year}
-    {STATUS[d.status] && <span class="ml-2 rounded-[3px] bg-ink px-1.5 py-px text-xs font-bold text-white not-italic">{STATUS[d.status]}</span>}
+    <span>{d.venue}</span>, {d.year}
+    {STATUS[d.status] && <span class="ml-1 text-accent">({STATUS[d.status]})</span>}
     {d.note && <span class="ml-2">{d.note}</span>}
   </p>
   {
