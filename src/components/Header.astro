@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets'
+import emblem from '../assets/brand/snu-emblem.png'
 import { href } from '../lib/site'
 
 const nav = [
@@ -15,9 +17,12 @@ const isHere = (p: string) => here.startsWith(href(p))
 
 <header class="relative z-20 border-b border-line bg-white">
   <div class="wrap flex h-16 items-center justify-between gap-6">
-    <a href={href('/')} class="flex items-baseline gap-3" aria-label="VAIL home">
-      <span class="text-xl leading-none font-semibold tracking-[-0.01em] text-snu">VAIL</span>
-      <span class="hidden text-sm text-muted sm:inline">Seoul National University</span>
+    <a href={href('/')} class="flex items-center gap-3" aria-label="VAIL home">
+      <Image src={emblem} alt="" width={30} loading="eager" class="h-[31px] w-[30px]" />
+      <span class="flex items-baseline gap-3">
+        <span class="text-xl leading-none font-semibold tracking-[-0.01em] text-snu">VAIL</span>
+        <span class="hidden text-sm text-muted sm:inline">Seoul National University</span>
+      </span>
     </a>
 
     <nav aria-label="Main" class="hidden md:block">

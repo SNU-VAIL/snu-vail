@@ -28,7 +28,6 @@ change, stop and say so in the PR instead of editing `src/pages/` or
 | Lab name, tagline, sponsors, contact | `src/content/settings/site.yaml`                     |
 | Recruiting text                     | `src/content/pages/join.md`                           |
 | Colors, fonts                       | `src/styles/global.css` (`@theme` block)              |
-| Hero animation                      | `src/scripts/planner.ts`                              |
 
 Field-by-field reference: `docs/content-model.md`. Schemas: `src/content.config.ts`.
 

@@ -8,8 +8,8 @@
  * VAIL design tokens.
  *
  * Restraint first: white pages, black type, hairlines, and one accent taken
- * from SNU's institutional blue. The lab's own figures and photos carry the
- * visuals. IBM Plex Sans has a matching Korean cut, so English and Korean set
+ * from SNU's institutional blue. No decorative graphics: the lab's own
+ * figures and photos appear only where they belong (research, people). IBM Plex Sans has a matching Korean cut, so English and Korean set
  * in one family.
  */
 @theme {
@@ -19,15 +19,8 @@
   --color-line: #e3e5e9; /* hairlines */
   --color-figure: #f3f4f6; /* figure backgrounds */
   --color-snu: #0f0f70; /* SNU Blue, institutional */
-  --color-accent: #2741d4; /* links, chosen trajectory */
+  --color-accent: #2741d4; /* links */
   --color-alert: #b3261e; /* deadlines within two weeks */
-
-  /* planner figure */
-  --color-road: #e2e5ea;
-  --color-road-edge: #aab1bd;
-  --color-agent: #7d8594;
-  --color-rollout: #97a0b2;
-  --color-reject: #de8277;
 
   --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans KR', system-ui, sans-serif;
 

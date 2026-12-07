@@ -1,129 +1,101 @@
 ---
-import { Picture } from 'astro:assets'
-import { getCollection, getEntry } from 'astro:content'
-import Hero from '../components/Hero.astro'
+import { getEntry } from 'astro:content'
 import NewsList from '../components/NewsList.astro'
 import Base from '../layouts/Base.astro'
-import { getNews, getPeople, getSite, href } from '../lib/site'
+import { getNews, getSite, href } from '../lib/site'
 
 const site = await getSite()
 const news = await getNews()
 const months = [...new Set(news.map((n) => n.data.date.slice(0, 7)))].slice(0, 4)
 const recent = news.filter((n) => months.includes(n.data.date.slice(0, 7)))
-const areas = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order)
-const ROLE_RANK = ['pi', 'postdoc', 'phd', 'integrated', 'ms', 'staff', 'intern']
-const people = (await getPeople())
-  .filter((p) => p.data.role !== 'alumni')
-  .sort((a, b) => ROLE_RANK.indexOf(a.data.role) - ROLE_RANK.indexOf(b.data.role))
 const join = await getEntry('pages', 'join')
 const joinFirst = join ? (join.body ?? '').split('\n\n')[0].replace(/\*\*/g, '') : ''
 ---
 
 <Base>
-  <Hero />
+  <section class="wrap pt-20 pb-24 sm:pt-32 sm:pb-36" aria-labelledby="title">
+    <h1 id="title" class="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[1.02] font-normal tracking-[-0.035em] text-ink">
+      Vehicle Autonomy &amp; Intelligence Lab
+    </h1>
+    <p class="ko mt-8 text-xl text-ink">{site.name_ko}</p>
+    <p class="mt-1 text-base text-muted">{site.department}, {site.university}</p>
+  </section>
 
-  <div class="wrap mt-24 space-y-24 sm:mt-32 sm:space-y-32">
+  <div class="wrap space-y-24 sm:space-y-32">
     <section class="section" aria-labelledby="h-about">
-      <h2 id="h-about" class="section-title">About</h2>
+      <h2 id="h-about" class="section-title">About us</h2>
       <div class="max-w-[46rem]">
-        <p class="text-xl leading-[1.5] text-ink">{site.about.en}</p>
-        <p class="ko mt-5 text-base text-muted" lang="ko">{site.about.ko}</p>
-        <p class="mt-6 text-sm text-muted">
-          Research fields: {site.focus.map((f) => f.title).join(', ')}.
-          {site.poster_url && <> See the <a class="text-link" href={site.poster_url}>lab poster</a>.</>}
-        </p>
+        <p class="ko text-xl leading-[1.6] text-ink" lang="ko">{site.about.ko}</p>
+        <p class="mt-6 text-lg leading-[1.6] text-body">{site.about.en}</p>
+        {
+          site.poster_url && (
+            <p class="mt-6 text-sm text-muted">
+              More in the <a class="text-link" href={site.poster_url}>lab poster</a>.
+            </p>
+          )
+        }
       </div>
     </section>
 
-    <section class="section" aria-labelledby="h-research">
+    <section class="section" aria-labelledby="h-fields">
       <div>
-        <h2 id="h-research" class="section-title">Research</h2>
-        <a href={href('/research/')} class="text-link mt-1 inline-block text-sm">All research</a>
+        <h2 id="h-fields" class="section-title">Research fields</h2>
+        <a href={href('/research/')} class="text-link mt-1 inline-block text-sm">Research</a>
       </div>
-      <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+      <ol class="-mt-4">
         {
-          areas.map((a) => {
-            const fig = a.data.figures[0]
+          site.focus.map((f, i) => {
+            const body = (
+              <>
+                <span class="text-sm text-muted">({i + 1})</span>
+                <span>
+                  <span class="block text-lg text-ink">{f.title}</span>
+                  <span class="mt-0.5 block text-body">{f.detail}</span>
+                </span>
+              </>
+            )
             return (
-              <li>
-                <a href={href(`/research/#${a.id}`)} class="group block">
-                  <div class="flex aspect-[4/3] items-center justify-center bg-figure p-5">
-                    {fig && (
-                      <Picture
-                        src={fig.src}
-                        alt={fig.alt}
-                        widths={[360, 720]}
-                        sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 100vw"
-                        formats={['avif', 'webp']}
-                        class="h-full w-full object-contain mix-blend-multiply"
-                      />
-                    )}
-                  </div>
-                  <h3 class="mt-4 text-lg text-ink group-hover:text-accent">{a.data.title}</h3>
-                  <p class="mt-1 text-sm text-muted">{a.data.summary}</p>
-                </a>
+              <li class:list={[i > 0 && 'border-t border-line']}>
+                {f.area ? (
+                  <a href={href(`/research/#${f.area}`)} class="group grid grid-cols-[2.5rem_1fr] py-5 [&_.text-lg]:group-hover:text-accent">
+                    {body}
+                  </a>
+                ) : (
+                  <div class="grid grid-cols-[2.5rem_1fr] py-5">{body}</div>
+                )}
               </li>
             )
           })
         }
-      </ul>
+      </ol>
     </section>
 
     <section class="section" aria-labelledby="h-news">
       <div>
         <h2 id="h-news" class="section-title">News</h2>
-        <a href={href('/news/')} class="text-link mt-1 inline-block text-sm">All news</a>
+        <a href={href('/news/')} class="text-link mt-1 inline-block text-sm">Older news</a>
       </div>
       <div class="-mt-4">
         <NewsList items={recent} />
       </div>
     </section>
 
-    <section class="section" aria-labelledby="h-people">
-      <div>
-        <h2 id="h-people" class="section-title">People</h2>
-        <a href={href('/people/')} class="text-link mt-1 inline-block text-sm">Everyone</a>
-      </div>
-      <ul class="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5 lg:grid-cols-7">
-        {
-          people.map((p) => (
-            <li>
-              <a href={href(`/people/#${p.id}`)} class="group block">
-                {p.data.photo && (
-                  <Picture
-                    src={p.data.photo}
-                    alt=""
-                    widths={[160, 320]}
-                    sizes="(min-width: 1024px) 9rem, 30vw"
-                    formats={['avif', 'webp']}
-                    class="aspect-square w-full bg-figure object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0"
-                    style={`object-position:${p.data.photo_position}`}
-                  />
-                )}
-                <span class="mt-2 block text-sm leading-snug text-ink group-hover:text-accent">{p.data.name.en}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
     <section class="section" aria-labelledby="h-join">
-      <h2 id="h-join" class="section-title">Join us</h2>
+      <h2 id="h-join" class="section-title">Prospective students</h2>
       <div class="max-w-[46rem]">
-        <p class="text-xl leading-[1.5] text-ink">
-          For Fall 2027 we are recruiting an integrated M.S./Ph.D. student to work on world models, and a Ph.D. student
-          with a master's degree.
+        <p class="text-xl leading-[1.55] text-ink">
+          For Fall 2027 we are recruiting one integrated M.S./Ph.D. student to work on world models, and one Ph.D.
+          student who already holds a master's degree.
         </p>
         <p class="mt-4 text-body">{joinFirst}</p>
-        <a href={href('/join/')} class="text-link mt-4 inline-block">How to apply</a>
+        <a href={href('/join/')} class="text-link mt-4 inline-block">Details and requirements</a>
       </div>
     </section>
 
     {
       site.sponsors.length > 0 && (
         <section class="section" aria-labelledby="h-sponsors">
-          <h2 id="h-sponsors" class="section-title">Sponsors</h2>
+          <h2 id="h-sponsors" class="section-title">Sponsored by</h2>
           <ul class="flex flex-wrap gap-x-8 gap-y-2 text-body">
             {site.sponsors.map((s) => (
               <li>{s}</li>

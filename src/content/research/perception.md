@@ -11,5 +11,3 @@ figures:
     alt: BEV fusion encoder feeding a 3D object detector, a Kalman-based tracker and an HD map constructor
     caption: LiDAR-camera fusion pipeline
 ---
-
-A planner is only as good as the scene it sees. We fuse LiDAR and camera features in bird's-eye view to detect and track objects and to build the local map the planner drives on.

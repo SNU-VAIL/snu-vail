@@ -14,5 +14,3 @@ figures:
     alt: RL policy network that selects discrete sensing actions from observation features and environment feedback
     caption: RL policy for adaptive sensor data selection
 ---
-
-Policies trained only on logged data drift once their own actions change what happens next. We train and fine-tune driving policies in closed loop, against reactive agents, so that what the policy learns matches how it will actually be used.

@@ -20,5 +20,3 @@ figures:
     alt: Plot comparing value iteration against the proposed value function approximation over iterations
     caption: Approximate solutions to stochastic infinite-horizon optimal control
 ---
-
-How should an autonomous vehicle behave around people who don't behave predictably? We build planners that reason about interaction and multimodal futures, and safety layers that keep learned policies inside hard constraints, then validate them in closed loop and on real vehicles.

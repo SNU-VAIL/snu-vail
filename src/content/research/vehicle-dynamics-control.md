@@ -14,5 +14,3 @@ figures:
     alt: Control activation map over front and rear slip angles, separating oversteer, lateral instability and understeer cases
     caption: When stability control turns on
 ---
-
-Most crashes on ice, rain and gravel happen when the tires run out of grip. We estimate the vehicle's state near that limit and control braking and steering so that automated vehicles stay stable where human drivers lose control.

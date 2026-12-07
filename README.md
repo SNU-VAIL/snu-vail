@@ -34,8 +34,7 @@ src/
   content.config.ts schemas for the above
   assets/           photos and figures (optimized at build time)
   pages/            one file per route, plus /data/*.json and /llms.txt
-  components/       Header, Hero, NewsList, PubItem, Portrait, …
-  scripts/planner.ts  the live motion planner in the hero
+  components/       Header, Footer, NewsList, PubItem, Portrait, …
   styles/global.css   design tokens
 scripts/            check-assets, conference-watch, issue-to-content
 .github/            workflows, issue forms, dependabot

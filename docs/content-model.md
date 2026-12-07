@@ -83,7 +83,7 @@ figures:
     caption: Short caption
 ---
 
-A short paragraph about the area.
+Optional: a short paragraph about the area (Markdown).
 ```
 
 ## conferences — `src/content/conferences/<name>-<year>.yaml`
