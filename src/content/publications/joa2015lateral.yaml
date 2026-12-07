@@ -3,12 +3,12 @@ authors:
   - "Eunhyek Joa"
   - "Kyongsu Yi"
   - "Kilsoo Kim"
+cite: "Vehicle system dynamics 53.9 (2015): 1247-1268."
 venue: "Vehicle System Dynamics 53(9):1247–1268"
 venue_short: "VSD 2015"
 year: 2015
 type: journal
 pre_vail: true
-selected: true
 areas: [vehicle-dynamics-control]
 links:
   paper: https://www.tandfonline.com/doi/full/10.1080/00423114.2015.1042485

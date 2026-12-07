@@ -2,12 +2,13 @@ title: "Model predictive control based stability control of autonomous vehicles 
 authors:
   - "Eunhyek Joa"
   - "et al."
+authors_text: "Eunhyek Joa et al."
+cite: "2020 IEEE Intelligent Vehicles Symposium (IV). IEEE, 2020."
 venue: "IEEE Intelligent Vehicles Symposium (IV)"
 venue_short: "IV 2020"
 year: 2020
 type: conference
 pre_vail: true
-selected: true
 areas: [vehicle-dynamics-control]
 links:
   paper: https://ieeexplore.ieee.org/abstract/document/9304622

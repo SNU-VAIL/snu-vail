@@ -2,21 +2,25 @@
 import PageHeader from '../components/PageHeader.astro'
 import Portrait from '../components/Portrait.astro'
 import Base from '../layouts/Base.astro'
-import { getPeople, ROLE_GROUPS } from '../lib/site'
+import { getPeople, type Person } from '../lib/site'
 
-const people = await getPeople()
-const pi = people.filter((p) => p.data.role === 'pi')
-const groups = ROLE_GROUPS.filter((g) => g.role !== 'pi').map((g) => ({
-  ...g,
-  people: people.filter((p) => p.data.role === g.role),
-}))
-const LINK_LABEL: Record<string, string> = {
-  website: 'Website',
-  scholar: 'Google Scholar',
-  github: 'GitHub',
-  linkedin: 'LinkedIn',
-  cv: 'CV',
+const ROLE_RANK = ['pi', 'postdoc', 'phd', 'integrated', 'ms', 'staff', 'intern']
+const ROLE_LABEL: Record<string, string> = {
+  postdoc: 'Postdoctoral researcher',
+  phd: 'PhD candidate',
+  integrated: 'Integrated MS/PhD student',
+  ms: 'MS candidate',
+  staff: 'Staff',
+  intern: 'Intern',
 }
+const all = await getPeople()
+const pi = all.filter((p) => p.data.role === 'pi')
+const members = all
+  .filter((p) => p.data.role !== 'pi' && p.data.role !== 'alumni')
+  .sort((a, b) => ROLE_RANK.indexOf(a.data.role) - ROLE_RANK.indexOf(b.data.role))
+const alumni = all.filter((p) => p.data.role === 'alumni')
+const position = (p: Person) =>
+  `${ROLE_LABEL[p.data.role] ?? ''}${p.data.cohort ? ` (${p.data.cohort})` : ''}`
 ---
 
 <Base title="People" description="Faculty and students of the Vehicle Autonomy & Intelligence Lab at Seoul National University.">
@@ -24,27 +28,24 @@ const LINK_LABEL: Record<string, string> = {
 
   {
     pi.map((p) => (
-      <section id={p.id} class="wrap grid gap-8 md:grid-cols-[18rem_1fr] md:gap-14" aria-labelledby={`n-${p.id}`}>
-        <Portrait person={p} widths={[320, 640]} sizes="(min-width: 768px) 18rem, 100vw" aspect="4 / 5" class="max-w-[22rem]" />
+      <section id={p.id} class="wrap grid gap-10 md:grid-cols-[17rem_1fr] md:gap-16" aria-labelledby={`n-${p.id}`}>
+        <Portrait person={p} widths={[320, 640]} sizes="(min-width: 768px) 17rem, 100vw" aspect="4 / 5" class="max-w-[20rem]" />
         <div>
-          <h2 id={`n-${p.id}`} class="text-2xl font-normal sm:text-3xl">
+          <h2 id={`n-${p.id}`} class="text-[2rem] leading-tight tracking-[-0.015em]">
+            {p.data.name.ko && <span class="ko">{p.data.name.ko}</span>}
+            {p.data.name.ko && <span class="mx-2 text-line">|</span>}
             {p.data.name.en}
-            {p.data.name.ko && <span class="ko ml-3 text-xl text-muted">{p.data.name.ko}</span>}
           </h2>
-          <p class="mt-1 text-ink">{p.data.title}</p>
-          <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {p.data.email && <a class="text-link" href={`mailto:${p.data.email}`}>{p.data.email}</a>}
-            {Object.entries(p.data.links).map(([k, v]) => v && <a class="text-link" href={v}>{LINK_LABEL[k]}</a>)}
-          </p>
-          <div class="mt-8 grid gap-8 lg:grid-cols-2">
+          <p class="mt-1 text-lg text-ink">{p.data.title}</p>
+
+          <div class="mt-9 grid gap-9 lg:grid-cols-2">
             {p.data.experience.length > 0 && (
               <div>
-                <h3 class="text-sm text-muted">Experience</h3>
-                <ul class="mt-3 space-y-3 text-sm">
+                <h3 class="label">Professional experience</h3>
+                <ul class="mt-3 space-y-2.5 text-[0.9375rem] leading-[1.55]">
                   {p.data.experience.map((e) => (
                     <li>
-                      <span class="block text-ink">{e.role}</span>
-                      <span class="block text-muted">{e.org}, {e.period}</span>
+                      {e.role}, {e.org} <span class="whitespace-nowrap text-muted">({e.period})</span>
                     </li>
                   ))}
                 </ul>
@@ -52,66 +53,72 @@ const LINK_LABEL: Record<string, string> = {
             )}
             {p.data.education.length > 0 && (
               <div>
-                <h3 class="text-sm text-muted">Education</h3>
-                <ul class="mt-3 space-y-3 text-sm">
+                <h3 class="label">Education</h3>
+                <ul class="mt-3 space-y-2.5 text-[0.9375rem] leading-[1.55]">
                   {p.data.education.map((e) => (
                     <li>
-                      <span class="block text-ink">{e.degree}</span>
-                      <span class="block text-muted">
-                        {e.org}, {e.year}
-                        {e.advisor && <>. Advisor: {e.advisor}</>}
-                      </span>
+                      {e.degree}, {e.org} <span class="text-muted">({e.year})</span>
+                      {e.advisor && <span class="block text-muted">Advisor: {e.advisor}</span>}
                     </li>
                   ))}
                 </ul>
               </div>
             )}
           </div>
+
+          <p class="mt-9 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem]">
+            <span class="label">Mail</span>
+            {p.data.email && <a class="text-link" href={`mailto:${p.data.email}`}>{p.data.email.replace('@', ' at ')}</a>}
+            {p.data.links.linkedin && <><span class="text-line">/</span><a class="text-link" href={p.data.links.linkedin}>Linkedin</a></>}
+            {p.data.links.scholar && <><span class="text-line">/</span><a class="text-link" href={p.data.links.scholar}>Google scholar</a></>}
+          </p>
         </div>
       </section>
     ))
   }
 
-  {
-    groups.map((g) =>
-      g.people.length > 0 ? (
-        <section class="wrap mt-24" aria-labelledby={`g-${g.role}`}>
-          <div class="section">
-          <h2 id={`g-${g.role}`} class="section-title">
-            {g.label} <span class="text-muted">{g.people.length}</span>
-          </h2>
-          <ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 xl:grid-cols-4">
-            {g.people.map((p) => (
-              <li id={p.id} class="scroll-mt-24">
-                <Portrait person={p} widths={[240, 480]} sizes="(min-width: 1024px) 17rem, (min-width: 640px) 30vw, 45vw" />
-                <h3 class="mt-3 text-base leading-snug font-medium">
-                  {p.data.name.en}
-                  {p.data.badge && (
-                    <span class="ko ml-1.5 text-sm font-normal text-muted">{p.data.badge}</span>
-                  )}
-                </h3>
-                {p.data.name.ko && <p class="ko text-sm text-muted">{p.data.name.ko}</p>}
-                {p.data.cohort && <p class="mt-1 text-xs text-muted">{p.data.cohort}</p>}
-                {p.data.interests.length > 0 && <p class="mt-2 text-sm text-body">{p.data.interests.join(', ')}</p>}
-                {p.data.email && (
-                  <p class="mt-2 text-sm break-all">
-                    <a class="text-link" href={`mailto:${p.data.email}`}>{p.data.email}</a>
-                  </p>
-                )}
-                {p.data.role === 'alumni' && p.data.now && <p class="mt-1 text-sm text-muted">Now: {p.data.now}</p>}
+  <section class="wrap mt-24" aria-label="Members">
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line pt-12 sm:grid-cols-3 lg:grid-cols-4">
+      {
+        members.map((p) => (
+          <li id={p.id} class="scroll-mt-24">
+            <Portrait person={p} widths={[240, 480]} sizes="(min-width: 1024px) 17rem, (min-width: 640px) 30vw, 45vw" />
+            <h2 class="mt-4 font-sans text-[1.0625rem] leading-snug font-medium text-ink">
+              {p.data.name.ko && <span class="ko font-normal">{p.data.name.ko}</span>}
+              {p.data.name.ko && <span class="mx-1.5 font-normal text-line">|</span>}
+              {p.data.name.en}
+              {p.data.badge && <span class="ko ml-1 font-normal text-muted">({p.data.badge})</span>}
+            </h2>
+            <p class="mt-0.5 text-sm text-muted">{position(p)}</p>
+            {p.data.email && (
+              <p class="mt-2 text-sm break-all">
+                <a class="text-link" href={`mailto:${p.data.email}`}>{p.data.email}</a>
+              </p>
+            )}
+            {p.data.interests.length > 0 && <p class="mt-2 text-sm leading-[1.55] text-body">{p.data.interests.join(', ')}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap mt-24" aria-labelledby="h-alumni">
+    <div class="section">
+      <h2 id="h-alumni" class="section-title">Alumni</h2>
+      {
+        alumni.length ? (
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {alumni.map((p) => (
+              <li>
+                <span class="text-ink">{p.data.name.en}</span>
+                {p.data.now && <span class="text-muted">, {p.data.now}</span>}
               </li>
             ))}
           </ul>
-          </div>
-        </section>
-      ) : g.role === 'alumni' ? (
-        <section class="wrap mt-24" aria-labelledby="g-alumni">
-          <div class="section">
-          <h2 id="g-alumni" class="section-title">Alumni</h2>
-          <p class="text-muted">The lab started in March 2026. Alumni will be listed here once our first members graduate.</p>
-          </div>
-        </section>
-      ) : null,
-    )
-  }
+        ) : (
+          <p class="pt-1.5 text-body">Coming soon!</p>
+        )
+      }
+    </div>
+  </section>
 </Base>

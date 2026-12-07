@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content'
+import { CONFERENCE_CATEGORIES } from '../content.config'
+import PageHeader from '../components/PageHeader.astro'
+import Base from '../layouts/Base.astro'
+import { isPast, seasonKey, seasonOf, todayISO } from '../lib/site'
+
+// Same line format as the original page:
+//   ICML 2027: July 31 - August 6, 2027 / Rio de Janeiro, Brazil / Papers Due Jan 22, 2027 (AoE)
+const LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const ymd = (s: string) => s.split('-').map(Number)
+function eventText(start?: string, end?: string) {
+  if (!start) return 'TBD'
+  const [y1, m1, d1] = ymd(start)
+  if (!end || end === start) return `${LONG[m1 - 1]} ${d1}, ${y1}`
+  const [y2, m2, d2] = ymd(end)
+  if (y1 !== y2) return `${LONG[m1 - 1]} ${d1}, ${y1} - ${LONG[m2 - 1]} ${d2}, ${y2}`
+  if (m1 !== m2) return `${LONG[m1 - 1]} ${d1} - ${LONG[m2 - 1]} ${d2}, ${y1}`
+  return `${LONG[m1 - 1]} ${d1}-${d2}, ${y1}`
+}
+function deadlineText(date?: string, tz?: string) {
+  if (!date) return 'TBD'
+  const [y, m, d] = ymd(date)
+  return `${LONG[m - 1].slice(0, 3)} ${d}, ${y}${tz ? ` (${tz})` : ''}`
+}
+
+const today = todayISO()
+const all = (await getCollection('conferences')).filter((c) => !isPast(c.data, today))
+const seasons = [...new Set(all.map((c) => seasonOf(c.data)))].sort((a, b) => seasonKey(a) - seasonKey(b))
+const sections = seasons.map((season) => ({
+  season,
+  categories: CONFERENCE_CATEGORIES.map((name) => ({
+    name,
+    items: all
+      .filter((c) => seasonOf(c.data) === season && c.data.category === name)
+      .sort((a, b) => (a.data.event_start ?? '9999').localeCompare(b.data.event_start ?? '9999') || a.data.name.localeCompare(b.data.name)),
+  })).filter((c) => c.items.length > 0),
+}))
+const years = all.map((c) => c.data.year)
+const period = years.length ? [...new Set([Math.min(...years), Math.max(...years)])].join('/') : ''
+---
+
+<Base title="Upcoming Conferences" description="Upcoming robotics, computer vision, machine learning and control conferences, with dates, locations and paper deadlines.">
+  <PageHeader title={`Upcoming Conferences ${period}`.trim()} />
+
+  <div class="wrap space-y-20">
+    {
+      sections.map(({ season, categories }) => (
+        <section class="section" aria-labelledby={`s-${seasonKey(season)}`}>
+          <h2 id={`s-${seasonKey(season)}`} class="section-title">{season}</h2>
+          <div class="space-y-9">
+            {categories.map((cat) => (
+              <div>
+                <h3 class="label">{cat.name}</h3>
+                <ul class="mt-2 space-y-1.5">
+                  {cat.items.map((c) => (
+                    <li data-end={c.data.event_end ?? c.data.event_start ?? ''}>
+                      <a href={c.data.url} rel="noopener noreferrer" class="group">
+                        <span class="font-medium text-ink group-hover:text-snu">{c.data.name} {c.data.year}</span>
+                        <span>: {eventText(c.data.event_start, c.data.event_end)} / {c.data.location ?? 'TBD'} / Papers Due {deadlineText(c.data.paper_deadline, c.data.deadline_tz)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    {all.length === 0 && <p class="text-muted">No upcoming conferences are available yet.</p>}
+  </div>
+</Base>
+
+<script>
+  // Hide events that ended since the last weekly rebuild.
+  const today = new Date().toISOString().slice(0, 10)
+  document.querySelectorAll<HTMLElement>('li[data-end]').forEach((li) => {
+    if (li.dataset.end && li.dataset.end < today) li.hidden = true
+  })
+</script>

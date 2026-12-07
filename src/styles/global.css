@@ -3,6 +3,9 @@
 @import '@fontsource/ibm-plex-sans-kr/400.css';
 @import '@fontsource/ibm-plex-sans-kr/500.css';
 @import '@fontsource/ibm-plex-sans-kr/600.css';
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource/noto-serif-kr/500.css';
+@import '@fontsource/noto-serif-kr/600.css';
 
 /*
  * VAIL design tokens.
@@ -23,6 +26,7 @@
   --color-alert: #b3261e; /* deadlines within two weeks */
 
   --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans KR', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Noto Serif KR', Georgia, serif;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
@@ -64,8 +68,17 @@
   h3 {
     color: var(--color-ink);
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+  /* Titles and section headings: serif, SNU Blue. */
+  h1,
+  h2,
+  .serif {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    color: var(--color-snu);
+    font-weight: 500;
   }
   :lang(ko),
   .ko {
@@ -103,20 +116,32 @@
     display: grid;
     gap: 1.5rem;
     border-top: 1px solid var(--color-line);
-    padding-top: 1.5rem;
+    padding-top: 2rem;
   }
   @media (min-width: 900px) {
     .section {
-      grid-template-columns: 15rem 1fr;
+      grid-template-columns: 16rem 1fr;
       gap: 3rem;
     }
   }
   .section-title {
-    font-size: var(--text-base);
-    line-height: var(--text-base--line-height);
-    font-weight: 500;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  /* Small headings inside a section ("Selected papers", "Education"). */
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--color-ink);
-    letter-spacing: 0;
+    letter-spacing: 0.01em;
+  }
+  /* Hidden marker text kept from the original site (white on white). */
+  .canary {
+    color: #ffffff;
+    margin-left: 0.25em;
+    user-select: text;
   }
 
   .text-link {
@@ -137,9 +162,12 @@
     margin-block: 0 1em;
   }
   .prose-vail h2 {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
-    margin-block: 2em 0.6em;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--text-base--line-height);
+    margin-block: 1.8em 0.5em;
   }
   .prose-vail a {
     color: var(--color-accent);

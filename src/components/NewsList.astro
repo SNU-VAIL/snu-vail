@@ -1,19 +1,12 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
-import { formatDate } from '../lib/site'
+import { dotDate } from '../lib/site'
 
 interface Props {
   items: CollectionEntry<'news'>[]
 }
 const { items } = Astro.props
-const KIND: Record<string, string> = {
-  award: 'Award',
-  people: 'People',
-  paper: 'Paper',
-  talk: 'Talk',
-  press: 'Press',
-  lab: 'Lab',
-}
+const KIND: Record<string, string> = { award: 'Award', people: 'People', paper: 'Paper', talk: 'Talk', press: 'Press', lab: 'Lab' }
 const groups: { date: string; items: { entry: CollectionEntry<'news'>; Content: any }[] }[] = []
 for (const entry of items) {
   const key = entry.data.date.slice(0, 7)
@@ -27,15 +20,15 @@ for (const entry of items) {
 <ol>
   {
     groups.map((g, i) => (
-      <li class:list={['grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[7rem_1fr]', i > 0 && 'border-t border-line']}>
-        <time datetime={g.date} class="text-sm text-muted">
-          {formatDate(g.date)}
+      <li class:list={['grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[6rem_1fr]', i > 0 && 'border-t border-line']}>
+        <time datetime={g.date} class="serif pt-px text-base text-snu">
+          {dotDate(g.date)}
         </time>
-        <ul class="space-y-2.5">
+        <ul class="space-y-2">
           {g.items.map(({ entry, Content }) => (
             <li class:list={['max-w-[72ch]', entry.data.highlight ? 'text-ink' : 'text-body']}>
               <span class="sr-only">{KIND[entry.data.kind]}: </span>
-              <div class:list={['prose-vail [&_p]:m-0', entry.data.highlight && '[&_strong]:font-semibold']}>
+              <div class="prose-vail [&_p]:m-0">
                 <Content />
               </div>
             </li>

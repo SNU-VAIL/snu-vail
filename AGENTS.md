@@ -26,7 +26,7 @@ change, stop and say so in the PR instead of editing `src/pages/` or
 | Research area text / figures        | `src/content/research/<area>.md` + `src/assets/research/` |
 | Conference and deadline             | `src/content/conferences/<name>-<year>.yaml`          |
 | Lab name, tagline, sponsors, contact | `src/content/settings/site.yaml`                     |
-| Recruiting text                     | `src/content/pages/join.md`                           |
+| Prospective students (home page)    | `src/content/pages/join.md`                           |
 | Colors, fonts                       | `src/styles/global.css` (`@theme` block)              |
 
 Field-by-field reference: `docs/content-model.md`. Schemas: `src/content.config.ts`.

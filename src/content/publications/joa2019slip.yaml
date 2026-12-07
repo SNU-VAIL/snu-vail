@@ -3,12 +3,12 @@ authors:
   - "Eunhyek Joa"
   - "Kyongsu Yi"
   - "Youngjin Hyun"
+cite: "Control Engineering Practice 86 (2019): 129-143."
 venue: "Control Engineering Practice 86:129–143"
 venue_short: "CEP 2019"
 year: 2019
 type: journal
 pre_vail: true
-selected: true
 areas: [vehicle-dynamics-control]
 links:
   paper: https://www.sciencedirect.com/science/article/pii/S0967066118303836

@@ -1,108 +1,102 @@
 ---
-import { getEntry } from 'astro:content'
+import { getEntry, render } from 'astro:content'
 import NewsList from '../components/NewsList.astro'
 import Base from '../layouts/Base.astro'
-import { getNews, getSite, href } from '../lib/site'
+import { getNews, getSite, href, inlineMd } from '../lib/site'
 
 const site = await getSite()
 const news = await getNews()
-const months = [...new Set(news.map((n) => n.data.date.slice(0, 7)))].slice(0, 4)
-const recent = news.filter((n) => months.includes(n.data.date.slice(0, 7)))
+// As on the original site: the latest three months under "News", the rest under "Older News".
+const months = [...new Set(news.map((n) => n.data.date.slice(0, 7)))]
+const recentMonths = months.slice(0, 3)
+const recent = news.filter((n) => recentMonths.includes(n.data.date.slice(0, 7)))
+const older = news.filter((n) => !recentMonths.includes(n.data.date.slice(0, 7)))
 const join = await getEntry('pages', 'join')
-const joinFirst = join ? (join.body ?? '').split('\n\n')[0].replace(/\*\*/g, '') : ''
+if (!join) throw new Error('Missing src/content/pages/join.md')
+const { Content: Join } = await render(join)
 ---
 
 <Base>
-  <section class="wrap pt-20 pb-24 sm:pt-32 sm:pb-36" aria-labelledby="title">
-    <h1 id="title" class="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[1.02] font-normal tracking-[-0.035em] text-ink">
+  <section class="wrap pt-20 pb-24 sm:pt-28 sm:pb-32" aria-labelledby="title">
+    <h1 id="title" class="max-w-[15ch] text-[clamp(2.75rem,6.6vw,5.5rem)] leading-[1.0] tracking-[-0.025em]">
       Vehicle Autonomy &amp; Intelligence Lab
     </h1>
-    <p class="ko mt-8 text-xl text-ink">{site.name_ko}</p>
-    <p class="mt-1 text-base text-muted">{site.department}, {site.university}</p>
+    <p class="ko serif mt-8 text-[1.375rem] text-ink" lang="ko">{site.name_ko}</p>
+    <p class="mt-1.5 text-base text-muted">{site.department}, {site.university}</p>
   </section>
 
-  <div class="wrap space-y-24 sm:space-y-32">
+  <div class="wrap space-y-24 sm:space-y-28">
     <section class="section" aria-labelledby="h-about">
-      <h2 id="h-about" class="section-title">About us</h2>
+      <h2 id="h-about" class="section-title">About Us</h2>
       <div class="max-w-[46rem]">
-        <p class="ko text-xl leading-[1.6] text-ink" lang="ko">{site.about.ko}</p>
-        <p class="mt-6 text-lg leading-[1.6] text-body">{site.about.en}</p>
+        <p class="ko text-[1.1875rem] leading-[1.75] text-ink" lang="ko" set:html={inlineMd(site.about.ko)} />
+        <p class="mt-6 text-[1.0625rem] leading-[1.7] text-body [&_strong]:font-medium [&_strong]:text-ink" set:html={inlineMd(site.about.en)} />
+
+        <h3 class="label mt-10">Research fields:</h3>
+        <ol class="mt-3 border-t border-line">
+          {
+            site.focus.map((f, i) => (
+              <li class="grid grid-cols-[2.25rem_1fr] border-b border-line py-3.5">
+                <span class="serif text-snu">({i + 1})</span>
+                <span>
+                  {f.area ? (
+                    <a href={href(`/research/#${f.area}`)} class="text-ink hover:text-snu">
+                      {f.title}
+                    </a>
+                  ) : (
+                    <span class="text-ink">{f.title}</span>
+                  )}
+                  {f.detail && <span class="text-body">: {f.detail}</span>}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
         {
           site.poster_url && (
-            <p class="mt-6 text-sm text-muted">
-              More in the <a class="text-link" href={site.poster_url}>lab poster</a>.
+            <p class="mt-5 text-body">
+              Please refer to the lab poster (<a class="text-link" href={site.poster_url}>link</a>) for more details!
             </p>
+          )
+        }
+
+        {
+          site.sponsors.length > 0 && (
+            <>
+              <h3 class="label mt-10">Sponsored by:</h3>
+              <p class="mt-3 text-body">{site.sponsors.join(', ')}.</p>
+            </>
           )
         }
       </div>
     </section>
 
-    <section class="section" aria-labelledby="h-fields">
-      <div>
-        <h2 id="h-fields" class="section-title">Research fields</h2>
-        <a href={href('/research/')} class="text-link mt-1 inline-block text-sm">Research</a>
-      </div>
-      <ol class="-mt-4">
-        {
-          site.focus.map((f, i) => {
-            const body = (
-              <>
-                <span class="text-sm text-muted">({i + 1})</span>
-                <span>
-                  <span class="block text-lg text-ink">{f.title}</span>
-                  <span class="mt-0.5 block text-body">{f.detail}</span>
-                </span>
-              </>
-            )
-            return (
-              <li class:list={[i > 0 && 'border-t border-line']}>
-                {f.area ? (
-                  <a href={href(`/research/#${f.area}`)} class="group grid grid-cols-[2.5rem_1fr] py-5 [&_.text-lg]:group-hover:text-accent">
-                    {body}
-                  </a>
-                ) : (
-                  <div class="grid grid-cols-[2.5rem_1fr] py-5">{body}</div>
-                )}
-              </li>
-            )
-          })
-        }
-      </ol>
-    </section>
-
-    <section class="section" aria-labelledby="h-news">
-      <div>
-        <h2 id="h-news" class="section-title">News</h2>
-        <a href={href('/news/')} class="text-link mt-1 inline-block text-sm">Older news</a>
-      </div>
-      <div class="-mt-4">
+    <section id="news" class="section scroll-mt-24" aria-labelledby="h-news">
+      <h2 id="h-news" class="section-title">News</h2>
+      <div class="-mt-5">
         <NewsList items={recent} />
+        {
+          older.length > 0 && (
+            <details class="group mt-2 border-t border-line">
+              <summary class="flex cursor-pointer list-none items-center gap-2 py-4 text-ink hover:text-snu [&::-webkit-details-marker]:hidden">
+                <span class="serif text-lg text-snu">Older News</span>
+                <span class="text-sm text-muted group-open:hidden">Show</span>
+                <span class="hidden text-sm text-muted group-open:inline">Hide</span>
+              </summary>
+              <div class="border-t border-line">
+                <NewsList items={older} />
+              </div>
+            </details>
+          )
+        }
       </div>
     </section>
 
-    <section class="section" aria-labelledby="h-join">
-      <h2 id="h-join" class="section-title">Prospective students</h2>
-      <div class="max-w-[46rem]">
-        <p class="text-xl leading-[1.55] text-ink">
-          For Fall 2027 we are recruiting one integrated M.S./Ph.D. student to work on world models, and one Ph.D.
-          student who already holds a master's degree.
-        </p>
-        <p class="mt-4 text-body">{joinFirst}</p>
-        <a href={href('/join/')} class="text-link mt-4 inline-block">Details and requirements</a>
+    <section id="prospective-students" class="section scroll-mt-24" aria-labelledby="h-join">
+      <h2 id="h-join" class="section-title">Prospective Students</h2>
+      <div class="prose-vail text-body [&>p:first-child]:text-lg [&>p:first-child]:text-ink">
+        <Join />
       </div>
     </section>
-
-    {
-      site.sponsors.length > 0 && (
-        <section class="section" aria-labelledby="h-sponsors">
-          <h2 id="h-sponsors" class="section-title">Sponsored by</h2>
-          <ul class="flex flex-wrap gap-x-8 gap-y-2 text-body">
-            {site.sponsors.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
   </div>
 </Base>

@@ -3,12 +3,12 @@ authors:
   - "Shengfan Cao"
   - "Eunhyek Joa"
   - "Francesco Borrelli"
+cite: "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)."
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
 venue_short: "IROS 2025"
 year: 2025
 type: conference
 pre_vail: true
-selected: true
 areas: [autonomy-behaviors]
 links:
   paper: https://ieeexplore.ieee.org/abstract/document/11247769

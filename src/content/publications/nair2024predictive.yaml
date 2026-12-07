@@ -4,12 +4,13 @@ authors:
   - "H. Lee*"
   - "Eunhyek Joa*"
   - "et al."
+authors_text: "S. H. Nair*, H. Lee*, Eunhyek Joa*, et al."
+cite: "IEEE transactions on control systems technology 33.4 (2024): 1178-1192."
 venue: "IEEE Transactions on Control Systems Technology 33(4):1178–1192"
 venue_short: "TCST 2024"
 year: 2024
 type: journal
 pre_vail: true
-selected: true
 areas: [autonomy-behaviors]
 note: "* equal contribution"
 links:

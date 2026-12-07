@@ -2,6 +2,7 @@
 date: 2026-03
 kind: lab
 highlight: true
+order: 1
 ---
 
-The Vehicle Autonomy & Intelligence Lab officially launched at SNU. Nine Ph.D. students, formerly advised by the late Prof. Kyongsu Yi, joined the lab.
+Vehicle Autonomy & Intelligence Lab officially launched at SNU.

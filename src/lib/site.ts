@@ -68,11 +68,11 @@ export async function getMemberNames(): Promise<Set<string>> {
 
 export async function getNews() {
   const all = await getCollection('news')
-  // Newest first; within a month, highlights first, then by file name.
+  // Newest month first; within a month by `order`, then file name.
   return all.sort(
     (a, b) =>
-      b.data.date.localeCompare(a.data.date) ||
-      Number(b.data.highlight) - Number(a.data.highlight) ||
+      b.data.date.slice(0, 7).localeCompare(a.data.date.slice(0, 7)) ||
+      a.data.order - b.data.order ||
       a.id.localeCompare(b.id),
   )
 }
@@ -111,4 +111,20 @@ export function isPast(c: Conference['data'], today: string): boolean {
 
 export function todayISO(): string {
   return new Date().toISOString().slice(0, 10)
+}
+
+// ---------------------------------------------------------------- text
+
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/** Minimal inline Markdown for settings text: **bold** and [label](url). */
+export function inlineMd(text: string): string {
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="text-link" href="$2">$1</a>')
+}
+
+/** "2026-11" -> "2026.11", as on the original site. */
+export function dotDate(text: string): string {
+  return text.slice(0, 7).replace('-', '.')
 }

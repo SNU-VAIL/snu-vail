@@ -13,13 +13,13 @@ links:
 experience:
   - role: Assistant Professor, Department of Mechanical Engineering
     org: Seoul National University
-    period: 2026.03 –
-  - role: Assistant Professor, Department of Future Automotive Mobility
+    period: 2026.03~
+  - role: Assistant Professor, Department of Future Autonomotive Mobility
     org: Seoul National University
-    period: 2026.05 –
-  - role: Software Engineer (Autonomy Behaviors)
-    org: Zoox, Amazon's robotaxi company
-    period: 2025.01 – 2026.02
+    period: 2026.05~
+  - role: Software engineer (Autonomy Behaviors)
+    org: Zoox, Amazon Robotaxi company
+    period: 2025.01~2026.02
 education:
   - degree: Ph.D. in Mechanical Engineering
     org: University of California, Berkeley

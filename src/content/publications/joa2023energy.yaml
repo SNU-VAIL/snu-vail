@@ -3,12 +3,13 @@ authors:
   - "Eunhyek Joa*"
   - "H. Lee*"
   - "et al."
+authors_text: "Eunhyek Joa*, H. Lee*, et al."
+cite: "2023 IEEE Intelligent Vehicles Symposium (IV)."
 venue: "IEEE Intelligent Vehicles Symposium (IV)"
 venue_short: "IV 2023"
 year: 2023
 type: conference
 pre_vail: true
-selected: true
 areas: [autonomy-behaviors]
 note: "* equal contribution"
 links:

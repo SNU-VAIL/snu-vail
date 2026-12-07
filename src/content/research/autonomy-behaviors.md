@@ -2,21 +2,20 @@
 title: Autonomy Behaviors
 summary: Expand the behavior capabilities of autonomous systems.
 order: 1
-topics:
-  - Interaction-aware diffusion planner
-  - Multimodal safety filter
-  - Closed-loop behavior and motion planning with real-vehicle validation
 figures:
   - src: ../../assets/research/diffusion-planner.png
-    alt: Architecture of the interaction-aware diffusion planner, from multi-agent scene encoding to scored trajectory samples
-    caption: Interaction-aware diffusion planner
+    alt: Architecture of the interaction-aware diffusion planner
+    caption: Interaction-aware Diffusion Planner
   - src: ../../assets/research/multimodal-safety-filter.png
-    alt: A multimodal GMM policy distribution projected onto the constraint-satisfying set by a KL-divergence optimization
-    caption: Multimodal safety filter
+    alt: A multimodal GMM policy distribution projected onto the constraint-satisfying set
+    caption: Multimodal Safety Filter
   - src: ../../assets/research/berkeley-connected-vehicle.png
-    alt: Route through a series of virtual traffic lights driven by the Berkeley connected, automated vehicle
-    caption: Energy-efficient driving with connected, automated vehicles
+    alt: Route through virtual traffic lights driven by the Berkeley connected, automated vehicle
   - src: ../../assets/research/value-iteration.png
-    alt: Plot comparing value iteration against the proposed value function approximation over iterations
-    caption: Approximate solutions to stochastic infinite-horizon optimal control
+    alt: Value iteration compared with the proposed value function approximation over iterations
+papers:
+  - group: Applied research
+    keys: [joa2024energy, nair2024predictive, joa2023energy, cao2025simple]
+  - group: Theoretical Works
+    keys: [joa2025approximate, joa2024piecewise, joa2023output]
 ---

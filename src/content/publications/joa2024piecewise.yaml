@@ -2,12 +2,13 @@ title: "Piecewise affine relaxation of discrete value functions in learning mode
 authors:
   - "Eunhyek Joa"
   - "et al."
+authors_text: "Eunhyek Joa et al."
+cite: "IEEE Control Systems Letters 8 (2024): 2187-2192."
 venue: "IEEE Control Systems Letters 8:2187–2192"
 venue_short: "L-CSS 2024"
 year: 2024
 type: journal
 pre_vail: true
-selected: true
 areas: [autonomy-behaviors]
 links:
   paper: https://ieeexplore.ieee.org/abstract/document/10666876

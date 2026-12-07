@@ -94,8 +94,10 @@ const news = defineCollection({
     .object({
       date: yearMonth,
       kind: z.enum(NEWS_KINDS),
-      /** Pin to the home page highlight strip. */
+      /** Set the item in a slightly stronger weight. */
       highlight: z.boolean().default(false),
+      /** Position within the same month, smaller first (default 0, then file name). */
+      order: z.number().default(0),
     })
     .strict(),
 })
@@ -107,6 +109,10 @@ const publications = defineCollection({
       title: z.string(),
       /** In author order. Mark equal contribution with a trailing `*`. */
       authors: z.array(z.string()).min(1),
+      /** Optional exact author line for the research page, e.g. "Eunhyek Joa et al." */
+      authors_text: z.string().optional(),
+      /** Optional citation tail for the research page, e.g. "IEEE Control Systems Letters 8 (2024): 2187-2192." */
+      cite: z.string().optional(),
       venue: z.string(),
       /** Short label such as "CDC 2026". */
       venue_short: z.string().optional(),
@@ -115,8 +121,6 @@ const publications = defineCollection({
       status: z.enum(['published', 'accepted', 'under-review']).default('published'),
       /** true = work done before VAIL (shown in its own section). */
       pre_vail: z.boolean().default(false),
-      /** Show on the research page under the listed areas. */
-      selected: z.boolean().default(false),
       areas: z.array(z.enum(AREAS)).default([]),
       note: z.string().optional(),
       links: z
@@ -139,11 +143,14 @@ const research = defineCollection({
     z
       .object({
         title: z.string(),
-        summary: z.string(),
+        summary: z.string().optional(),
         order: z.number(),
-        topics: z.array(z.string()).default([]),
         figures: z
           .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
+          .default([]),
+        /** Papers listed under the area, in order, optionally in named groups. Keys are publication file names. */
+        papers: z
+          .array(z.object({ group: z.string().optional(), keys: z.array(z.string()).min(1) }))
           .default([]),
       })
       .strict(),
@@ -190,7 +197,7 @@ const settings = defineCollection({
       tagline: z.string(),
       about: z.object({ en: z.string(), ko: z.string() }),
       focus: z
-        .array(z.object({ title: z.string(), detail: z.string(), area: z.enum(AREAS).optional() }))
+        .array(z.object({ title: z.string(), detail: z.string().optional(), area: z.enum(AREAS).optional() }))
         .min(1),
       poster_url: url.optional(),
       sponsors: z.array(z.string()).default([]),

@@ -3,12 +3,12 @@ authors:
   - "Eunhyek Joa"
   - "Monimoy Bujarbaruah"
   - "Francesco Borrelli"
+cite: "2023 American Control Conference."
 venue: "American Control Conference (ACC)"
 venue_short: "ACC 2023"
 year: 2023
 type: conference
 pre_vail: true
-selected: true
 areas: [autonomy-behaviors]
 links:
   paper: https://ieeexplore.ieee.org/abstract/document/10155959

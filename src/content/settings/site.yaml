@@ -1,5 +1,6 @@
 # Site-wide text and settings. Every key here is used by at least one page.
 # Schema: src/content.config.ts (collection "settings").
+# Text fields accept **bold** and [links](https://...).
 
 name: Vehicle Autonomy & Intelligence Lab
 short_name: VAIL
@@ -9,41 +10,41 @@ department: Department of Mechanical Engineering
 # Where the site lives. Used for canonical URLs, sitemap and llms.txt.
 url: https://snu-vail.github.io/snu-vail/
 
-tagline: Autonomous driving and vehicle control that work safely on real cars, scale to new roads and cities, and use energy efficiently.
+tagline: Vehicle autonomy and the physical intelligence in vehicles and mobile robots, toward safer, human-centric, and energy-efficient mobility at scale.
 
+# Home page, "About Us"
 about:
-  en: >-
-    We develop theoretical and algorithmic methods for the fundamental
-    challenges in vehicle autonomy and the physical intelligence of vehicles
-    and mobile robots, toward safer, human-centric and energy-efficient
-    mobility at scale.
   ko: >-
-    자율주행 및 차량 지능 연구실은 자율주행 시스템과 차량 제어 시스템이
-    실제 차량에서 안전하게 작동하고, 새로운 도로와 도시로 확장 가능하며,
-    에너지 효율적인 것을 목표로 합니다.
+    Vehicle Autonomy and Intelligence Lab (VAIL, 자율주행 및 차량 지능 연구실)은
+    자율주행 시스템과 차량 제어 시스템이 (1) 실제 차량에서 안전하게 작동하고,
+    (2) 새로운 도로와 도시로 확장가능하며, (3) 에너지 효율적인 것을 목표로 합니다.
+  en: >-
+    We focus on developing theoretical and algorithmic methods to address
+    fundamental challenges in **vehicle autonomy and the physical intelligence
+    in vehicles and mobile robots**, with the goal of enabling safer,
+    human-centric, and energy-efficient mobility at scale.
 
-# The four research fields listed on the home page.
+# Home page, "Research fields", in order
 focus:
   - title: Vehicle Autonomy
-    detail: Closed-loop behavior and motion planning with real-vehicle validation.
+    detail: Closed-loop Behavior and Motion Planning with real-vehicle validation.
     area: autonomy-behaviors
-  - title: Vision-Language-Action Models
-    detail: VLA models for decision making.
+  - title: Vision-Language-Action (VLA) models for Decision Making.
     area: vision-language-action
   - title: Vehicle Dynamics and Control
-    detail: Chassis control and vehicle control at the limits.
+    detail: Chassis Control, Vehicle Control at the Limits
     area: vehicle-dynamics-control
-  - title: Mobile Robotics
-    detail: Physical intelligence beyond the car.
+  - title: Mobile robotics
 
 poster_url: https://docs.google.com/presentation/d/1AnORlOhOV014hzADN0-2PfqsoBTNJa_AgFjU4_BQKVg/edit?usp=sharing
 
+# Home page, "Sponsored by", in order
 sponsors:
   - Hyundai Motor Company
-  - Korea Transportation Safety Authority (한국교통안전공단)
+  - 한국교통안전공단
   - SUM
-  - Gyeonggi Province (경기도)
-  - Kakao Mobility
+  - 경기도
+  - KakaoMobility
 
 contact:
   email: eunhyekj@snu.ac.kr

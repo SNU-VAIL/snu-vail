@@ -38,13 +38,14 @@ To move someone to alumni, change `role: alumni` and add `graduated` and `now`.
 ---
 date: 2026-11          # or 2026-11-21
 kind: award            # award | paper | talk | people | press | lab
-highlight: true        # optional; amber dot and bold on the timeline
+highlight: true        # optional; set in a stronger weight
+order: 1               # optional; position within the month, smaller first
 ---
 
 One or two sentences. [Links](https://…) and **bold** work.
 ```
 
-One event per file. The home page shows the latest four months that have news.
+One event per file. The home page shows the latest three months that have news; older ones sit under "Older News".
 
 ## publications — `src/content/publications/<key>.yaml`
 
@@ -56,8 +57,9 @@ venue_short: CDC 2026
 year: 2026
 type: conference        # conference | journal | preprint | workshop | thesis
 status: accepted        # published (default) | accepted | under-review
-pre_vail: false         # true = before the lab existed, shown under "Before VAIL"
-selected: true          # also list on the research page under each area
+pre_vail: false         # true = before the lab existed (research page only, not Publications)
+authors_text: "S. H. Nair*, H. Lee*, Eunhyek Joa*, et al."   # optional: exact author line on the research page
+cite: "IEEE Control Systems Letters 8 (2024): 2187-2192."    # optional: citation tail on the research page
 areas: [autonomy-behaviors]
 note: "* equal contribution"
 links: { paper: …, arxiv: …, code: …, project: …, video: …, doi: … }
@@ -74,16 +76,18 @@ The area slug is the file name and must be one of `AREAS` in
 ```markdown
 ---
 title: Autonomy Behaviors
-summary: One line shown in bold under the title.
+summary: One line under the title (optional).
 order: 1
-topics: [Interaction-aware diffusion planner, Multimodal safety filter]
 figures:
   - src: ../../assets/research/diffusion-planner.png
     alt: What the figure shows, for screen readers
-    caption: Short caption
+    caption: Short caption     # optional
+papers:                         # "Selected papers", in this order; keys are publication file names
+  - group: Applied research     # optional subheading
+    keys: [joa2024energy, nair2024predictive]
+  - group: Theoretical Works
+    keys: [joa2025approximate]
 ---
-
-Optional: a short paragraph about the area (Markdown).
 ```
 
 ## conferences — `src/content/conferences/<name>-<year>.yaml`

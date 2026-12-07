@@ -7,5 +7,5 @@ cohort: ME 20a
 email: nhs0601@snu.ac.kr
 photo: ../../assets/people/hanseok-noh.jpg
 interests:
-  - Scenario Generation
+  - Scenario generation
 ---

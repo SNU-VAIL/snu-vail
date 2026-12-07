@@ -18,7 +18,9 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "@fontsource-variable/ibm-plex-sans": "5.2.8",
+    "@fontsource-variable/source-serif-4": "5.2.8",
     "@fontsource/ibm-plex-sans-kr": "5.2.8",
+    "@fontsource/noto-serif-kr": "5.2.8",
     "@tailwindcss/vite": "4.3.4",
     "astro": "7.4.13",
     "tailwindcss": "4.3.4"

@@ -2,12 +2,13 @@ title: "A new control approach for automated drifting in consideration of the dr
 authors:
   - "Eunhyek Joa"
   - "et al."
+authors_text: "Eunhyek Joa et al."
+cite: "Control Engineering Practice 96 (2020): 104293."
 venue: "Control Engineering Practice 96:104293"
 venue_short: "CEP 2020"
 year: 2020
 type: journal
 pre_vail: true
-selected: true
 areas: [vehicle-dynamics-control]
 links:
   paper: https://www.sciencedirect.com/science/article/pii/S0967066119302345

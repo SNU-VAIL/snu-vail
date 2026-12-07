@@ -7,6 +7,7 @@ import { defineConfig } from 'astro/config'
 // code works at https://<org>.github.io/ and https://<org>.github.io/<repo>/.
 const site = process.env.SITE_URL || 'https://snu-vail.github.io'
 const base = process.env.BASE_PATH || '/'
+const b = base.replace(/\/$/, '')
 
 export default defineConfig({
   site,
@@ -17,7 +18,9 @@ export default defineConfig({
   // Old Google Sites paths keep working.
   // Destinations need the base path; Astro does not add it to redirect targets.
   redirects: {
-    '/home': `${base.replace(/\/$/, '')}/`,
-    '/upcoming-conferences': `${base.replace(/\/$/, '')}/conferences/`,
+    '/home': `${b}/`,
+    '/conferences': `${b}/upcoming-conferences/`,
+    '/news': `${b}/#news`,
+    '/join': `${b}/#prospective-students`,
   },
 })
