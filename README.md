@@ -3,7 +3,7 @@
 Website of the **Vehicle Autonomy & Intelligence Lab (VAIL, 자율주행 및 차량 지능 연구실)**,
 Department of Mechanical Engineering, Seoul National University.
 
-**https://snu-vail.github.io**
+**https://snu-vail.github.io/snu-vail/**
 
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 Every page is generated from Markdown and YAML files under `src/content/`, checked

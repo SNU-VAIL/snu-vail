@@ -1,6 +1,5 @@
 ---
 import { href } from '../lib/site'
-import Mark from './Mark.astro'
 
 interface Props {
   tone?: 'light' | 'dark'
@@ -22,7 +21,6 @@ const dark = tone === 'dark'
 <header class:list={['relative z-20', dark ? 'text-white' : 'border-b border-line bg-surface text-ink']}>
   <div class="wrap flex h-16 items-center justify-between gap-6">
     <a href={href('/')} class="flex items-center gap-2.5 no-underline" aria-label="VAIL home">
-      <Mark size={30} tone={dark ? 'light' : 'dark'} />
       <span class="text-[1.375rem] leading-none font-black tracking-[-0.02em]">VAIL</span>
       <span class:list={['hidden text-xs leading-tight sm:block', dark ? 'text-white/70' : 'text-muted']}>
         Seoul National<br />University
