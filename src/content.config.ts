@@ -7,7 +7,7 @@
  *
  * Human-readable reference: docs/content-model.md
  */
-import { defineCollection } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
@@ -147,6 +147,31 @@ const research = defineCollection({
         order: z.number(),
         figures: z
           .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
+          .default([]),
+        /**
+         * Current projects, each shown as a row: GIFs or figures on the left,
+         * title and a short description on the right. GIFs stay animated.
+         */
+        projects: z
+          .array(
+            z
+              .object({
+                title: z.string(),
+                /** One to three sentences. **bold** and [links](https://…) work. */
+                text: z.string(),
+                /** Optional one-line result, award or benchmark number. */
+                result: z.string().optional(),
+                /** Person file names, e.g. sangyoon-kim. Linked to the People page. */
+                people: z.array(reference('people')).default([]),
+                media: z
+                  .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }).strict())
+                  .min(1)
+                  .max(3),
+                /** Publication file names, listed as "Relevant papers". */
+                papers: z.array(reference('publications')).default([]),
+              })
+              .strict(),
+          )
           .default([]),
         /** Papers listed under the area, in order, optionally in named groups. Keys are publication file names. */
         papers: z

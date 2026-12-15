@@ -82,6 +82,16 @@ figures:
   - src: ../../assets/research/diffusion-planner.png
     alt: What the figure shows, for screen readers
     caption: Short caption     # optional
+projects:                       # optional: current work, one row each (GIFs left, text right)
+  - title: Closed-loop reinforcement learning
+    text: One to three sentences. **bold** and [links](https://…) work.
+    result: "nuPlan test14: 72.6 → 81.2."   # optional one line: number, award, leaderboard
+    people: [sangyoon-kim]                  # person file names, linked to People
+    media:                                  # 1–3 GIFs or images; GIFs stay animated
+      - src: ../../assets/research/closed-loop-grpo.gif
+        alt: What the GIF shows, for screen readers
+        caption: Short caption       # optional
+    papers: [jun2026predictive]             # optional, listed as "Relevant papers"
 papers:                         # "Selected papers", in this order; keys are publication file names
   - group: Applied research     # optional subheading
     keys: [joa2024energy, nair2024predictive]
@@ -89,6 +99,10 @@ papers:                         # "Selected papers", in this order; keys are pub
     keys: [joa2025approximate]
 ---
 ```
+
+GIFs go in `src/assets/research/` like any image. The site serves them as
+animated WebP (roughly half the size); keep each GIF under 8 MB, about 960 px
+wide. The same files can be uploaded to Google Sites as they are.
 
 ## conferences — `src/content/conferences/<name>-<year>.yaml`
 

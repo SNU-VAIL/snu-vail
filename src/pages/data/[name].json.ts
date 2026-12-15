@@ -21,6 +21,13 @@ export const GET: APIRoute = async ({ params, site }) => {
     const data = { ...e.data }
     if ('photo' in data) data.photo = abs(imgSrc(data.photo))
     if ('figures' in data) data.figures = data.figures.map((f: any) => ({ ...f, src: abs(imgSrc(f.src)) }))
+    if ('projects' in data)
+      data.projects = data.projects.map((p: any) => ({
+        ...p,
+        people: p.people.map((r: any) => r.id),
+        papers: p.papers.map((r: any) => r.id),
+        media: p.media.map((m: any) => ({ ...m, src: abs(imgSrc(m.src)) })),
+      }))
     return { id: e.id, ...data, ...(e.body ? { body: e.body.trim() } : {}) }
   })
   return new Response(JSON.stringify({ collection: name, count: items.length, items }, null, 2), {

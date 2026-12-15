@@ -23,7 +23,7 @@ change, stop and say so in the PR instead of editing `src/pages/` or
 | News item                           | `src/content/news/YYYY-MM-<slug>.md` (one file each)  |
 | Member                              | `src/content/people/<first-last>.md` + photo in `src/assets/people/` |
 | Paper                               | `src/content/publications/<firstauthor><year><word>.yaml` |
-| Research area text / figures        | `src/content/research/<area>.md` + `src/assets/research/` |
+| Research area text, figures, GIF projects | `src/content/research/<area>.md` + `src/assets/research/` |
 | Conference and deadline             | `src/content/conferences/<name>-<year>.yaml`          |
 | Lab name, tagline, sponsors, contact | `src/content/settings/site.yaml`                     |
 | Prospective students (home page)    | `src/content/pages/join.md`                           |
@@ -52,6 +52,7 @@ Run `npm run check && npm run build` before every commit.
 - Author names in publications must match `name.en` in `src/content/people/`
   exactly; that is how lab members get underlined.
 - Images: JPG/PNG/WebP under 1 MB when possible, never over 3 MB (CI fails).
+  GIFs (research projects) under 8 MB, about 960 px wide; they are served as animated WebP.
   Portraits roughly square, at least 600 px. Astro generates the responsive sizes.
 - Copy: English, sentence case, plain verbs. Korean names go in `name.ko`.
 - Don't invent facts (awards, venues, dates). If something is unknown, leave the

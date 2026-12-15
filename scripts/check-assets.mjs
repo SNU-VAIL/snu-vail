@@ -3,7 +3,8 @@
  * Asset and naming rules the content schemas can't express.
  * Fails (exit 1) on errors; prints warnings without failing.
  *
- *  - images in src/assets and public/ are under 3 MB (error) / 1 MB (warning)
+ *  - images in src/assets and public/ are under 3 MB (error) / 1 MB (warning);
+ *    GIFs under 8 MB / 4 MB
  *  - only web image formats
  *  - every image in src/assets/{people,research} is used by some content file
  *  - news files are named YYYY-MM-<slug>.md and match their date
@@ -25,8 +26,10 @@ for (const f of [...walk('src/assets'), ...walk('public')]) {
     continue
   }
   const kb = fs.statSync(f).size / 1024
-  if (kb > 3072) errors.push(`${f}: ${kb.toFixed(0)} KB is over 3 MB. Resize it (2000 px on the long side is plenty).`)
-  else if (kb > 1024) warnings.push(`${f}: ${kb.toFixed(0)} KB; consider resizing`)
+  // GIFs are served as animated WebP (about half the size), so they get more room.
+  const [max, warn] = /\.gif$/i.test(f) ? [8192, 4096] : [3072, 1024]
+  if (kb > max) errors.push(`${f}: ${kb.toFixed(0)} KB is over ${max / 1024} MB. Resize it (2000 px on the long side is plenty; GIFs 960 px wide).`)
+  else if (kb > warn) warnings.push(`${f}: ${kb.toFixed(0)} KB; consider resizing`)
 }
 
 const content = walk('src/content').map((f) => fs.readFileSync(f, 'utf8')).join('\n')

@@ -3,11 +3,13 @@ import { getCollection } from 'astro:content'
 import { Image } from 'astro:assets'
 import PageHeader from '../components/PageHeader.astro'
 import PubItem from '../components/PubItem.astro'
+import ResearchProject from '../components/ResearchProject.astro'
 import Base from '../layouts/Base.astro'
-import { getMemberNames, getPublications } from '../lib/site'
+import { getMemberNames, getPeople, getPublications } from '../lib/site'
 
 const areas = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order)
 const pubs = new Map((await getPublications()).map((p) => [p.id, p]))
+const people = new Map((await getPeople()).map((p) => [p.id, p]))
 const members = await getMemberNames()
 for (const a of areas)
   for (const g of a.data.papers)
@@ -34,6 +36,14 @@ for (const a of areas)
                     </a>
                     {f.caption && <figcaption class="mt-2.5 text-sm text-ink">{f.caption}</figcaption>}
                   </figure>
+                ))}
+              </div>
+            )}
+
+            {area.data.projects.length > 0 && (
+              <div class:list={['space-y-16', (area.data.summary || area.data.figures.length > 0) && 'mt-10']}>
+                {area.data.projects.map((p) => (
+                  <ResearchProject project={p} people={people} pubs={pubs} members={members} />
                 ))}
               </div>
             )}

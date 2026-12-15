@@ -1,0 +1,77 @@
+---
+/**
+ * One project on the Research page: GIFs or figures on the left, title,
+ * description, result and people on the right. Same shape as an
+ * "image + text" section in Google Sites, so the page can be mirrored there.
+ */
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import PubItem from './PubItem.astro'
+import { href, inlineMd } from '../lib/site'
+
+type Project = CollectionEntry<'research'>['data']['projects'][number]
+interface Props {
+  project: Project
+  people: Map<string, CollectionEntry<'people'>>
+  pubs: Map<string, CollectionEntry<'publications'>>
+  members: Set<string>
+}
+const { project: p, people, pubs, members } = Astro.props
+const who = p.people.map((r) => people.get(r.id)!).filter(Boolean)
+const papers = p.papers.map((r) => pubs.get(r.id)!).filter(Boolean)
+---
+
+<article
+  class="grid gap-y-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-3 lg:[grid-template-areas:'media_title'_'media_body']"
+>
+  <!-- Title first in the source so phones read title, GIF, text; wide screens put the GIF on the left. -->
+  <h3 class="serif text-[1.375rem] leading-snug text-snu lg:pt-1 lg:[grid-area:title]">{p.title}</h3>
+  <div class="space-y-6 lg:[grid-area:media]">
+    {
+      p.media.map((m) => (
+        <figure>
+          <Image
+            src={m.src}
+            alt={m.alt}
+            format="webp"
+            quality={70}
+            widths={[640, 960]}
+            sizes="(min-width: 1024px) 31rem, 100vw"
+            class="h-auto w-full ring-1 ring-line"
+          />
+          {m.caption && <figcaption class="mt-2.5 text-sm text-muted">{m.caption}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+  <div class="lg:[grid-area:body]">
+    <p set:html={inlineMd(p.text)} />
+    {p.result && <p class="mt-3 text-ink" set:html={inlineMd(p.result)} />}
+    {
+      who.length > 0 && (
+        <p class="mt-4 text-sm text-muted">
+          {who.map((w, i) => (
+            <>
+              {i > 0 && ', '}
+              <a class="hover:text-ink" href={href(`/people/#${w.id}`)}>
+                {w.data.name.en}
+              </a>
+            </>
+          ))}
+        </p>
+      )
+    }
+    {
+      papers.length > 0 && (
+        <div class="mt-6">
+          <h4 class="label">Relevant papers</h4>
+          <ul class="mt-1 divide-y divide-line">
+            {papers.map((pub) => (
+              <PubItem pub={pub} members={members} variant="cite" />
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</article>
