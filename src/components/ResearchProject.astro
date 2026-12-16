@@ -1,26 +1,24 @@
 ---
 /**
  * One project on the Research page: the GIFs on one side; keywords, title, a
- * short description, the result and the people on the other.
+ * short description and the result on the other.
  * Same shape as an "image + text" section in Google Sites, so the page can be
  * mirrored there.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import PubItem from './PubItem.astro'
-import { href, inlineMd } from '../lib/site'
+import { inlineMd } from '../lib/site'
 
 type Project = CollectionEntry<'research'>['data']['projects'][number]
 interface Props {
   project: Project
-  people: Map<string, CollectionEntry<'people'>>
   pubs: Map<string, CollectionEntry<'publications'>>
   members: Set<string>
   /** Put the media on the right (alternating rows). */
   flip?: boolean
 }
-const { project: p, people, pubs, members, flip = false } = Astro.props
-const who = p.people.map((r) => people.get(r.id)!).filter(Boolean)
+const { project: p, pubs, members, flip = false } = Astro.props
 const papers = p.papers.map((r) => pubs.get(r.id)!).filter(Boolean)
 // Two clips side by side when both are not much wider than tall; otherwise stacked.
 const sideBySide = p.media.length === 2 && p.media.every((m) => m.src.width / m.src.height < 2)
@@ -67,24 +65,6 @@ const sideBySide = p.media.length === 2 && p.media.every((m) => m.src.width / m.
     }
     <p class="mt-4 text-[0.96875rem] leading-[1.7] text-body" set:html={inlineMd(p.text)} />
     {p.result && <p class="result mt-4 text-[0.96875rem]" set:html={inlineMd(p.result)} />}
-    {
-      who.length > 0 && (
-        <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-          {who.map((w) => (
-            <li>
-              <a href={href(`/people/#${w.id}`)} class="flex items-center gap-2 text-sm text-body hover:text-ink">
-                {w.data.photo ? (
-                  <Image src={w.data.photo} alt="" width={48} height={48} class="h-6 w-6 rounded-full object-cover" style={`object-position:${w.data.photo_position}`} />
-                ) : (
-                  <span class="h-6 w-6 rounded-full bg-figure" />
-                )}
-                {w.data.name.en}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
     {
       papers.length > 0 && (
         <div class="mt-6">

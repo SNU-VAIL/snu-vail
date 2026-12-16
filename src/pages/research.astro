@@ -5,11 +5,10 @@ import PageHeader from '../components/PageHeader.astro'
 import PubItem from '../components/PubItem.astro'
 import ResearchProject from '../components/ResearchProject.astro'
 import Base from '../layouts/Base.astro'
-import { getMemberNames, getPeople, getPublications } from '../lib/site'
+import { getMemberNames, getPublications } from '../lib/site'
 
 const areas = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order)
 const pubs = new Map((await getPublications()).map((p) => [p.id, p]))
-const people = new Map((await getPeople()).map((p) => [p.id, p]))
 const members = await getMemberNames()
 for (const a of areas)
   for (const g of a.data.papers)
@@ -48,7 +47,7 @@ for (const a of areas)
           {area.data.projects.length > 0 && (
             <div class="mt-8 divide-y divide-line border-t border-line">
               {area.data.projects.map((p) => (
-                <ResearchProject project={p} people={people} pubs={pubs} members={members} />
+                <ResearchProject project={p} pubs={pubs} members={members} />
               ))}
             </div>
           )}

@@ -2,9 +2,6 @@
 title: Perception
 summary: LiDAR-camera fusion for 3D object detection, tracking and local map generation
 order: 4
-figures:
-  - src: ../../assets/research/lidar-camera-fusion.png
-    alt: BEV fusion encoder feeding a 3D object detector, a Kalman-based tracker and an HD map constructor
 projects:
   - title: Multi-sensor BEV 3D detection and tracking
     tags: [LiDAR-Camera Fusion, BEV Representation, 3D Object Detection, Multi-Object Tracking]
