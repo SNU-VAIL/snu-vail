@@ -25,7 +25,11 @@ const isoDate = z.preprocess(dateText, z.string().regex(/^\d{4}-\d{2}-\d{2}$/, '
 
 const url = z.url()
 
-/** Research area slugs. Keep in sync with the files in src/content/research/. */
+/**
+ * Research area slugs, also used to tag publications. Each has a page section
+ * in src/content/research/, except vehicle-dynamics-control: earlier work,
+ * kept as a tag on its papers only.
+ */
 export const AREAS = [
   'autonomy-behaviors',
   'reinforcement-learning',
