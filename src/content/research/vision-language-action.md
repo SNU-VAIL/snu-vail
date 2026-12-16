@@ -1,13 +1,14 @@
 ---
 title: Vision-Language-Action Model
-summary: Vision-language-action models that reason about a scene in words before they act.
+summary: Vision-language-action models with language reasoning for driving and manipulation.
 order: 3
 projects:
-  - title: How much should a model trust its own reasoning?
+  - title: Adaptive use of language reasoning in VLA models
     tags: [Vision-Language-Action, Reasoning, Driving, Manipulation]
     text: >-
-      A VLA model reasons about the scene in words before it acts; a small controller decides how
-      much each action should rely on that reasoning, in driving and robot manipulation.
+      A lightweight controller adjusts, at each action step, how strongly a frozen VLA model
+      conditions on its own language reasoning, evaluated on autonomous driving and robot
+      manipulation.
     people: [dabin-seo]
     media:
       - src: ../../assets/research/vla-reasoning-closed-loop.gif

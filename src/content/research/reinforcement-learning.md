@@ -1,13 +1,13 @@
 ---
 title: Reinforcement Learning
-summary: Reinforcement learning in closed loop, for driving policies, traffic agents and what to sense.
+summary: Closed-loop reinforcement learning for driving policies, traffic simulation and LiDAR SLAM.
 order: 2
 projects:
-  - title: Closed-loop reinforcement learning
+  - title: Closed-loop reinforcement learning for motion planning
     tags: [Closed-Loop RL, GRPO, Action Tokens]
     text: >-
-      A driving policy learned by imitation is improved further with reinforcement learning in
-      closed-loop simulation, rewarded by how well it drives.
+      A token-based driving policy is pretrained by behavior cloning and fine-tuned with GRPO in
+      closed-loop simulation, using the closed-loop driving score as the reward.
     people: [sangyoon-kim]
     media:
       - src: ../../assets/research/closed-loop-grpo.gif
@@ -16,18 +16,18 @@ projects:
   - title: Multi-agent traffic simulation
     tags: [Sim Agents, Multi-Agent RL]
     text: >-
-      One policy drives every vehicle, pedestrian and cyclist in a scene, trained with reinforcement
-      learning so that the simulated traffic behaves realistically.
+      A decentralized token-based policy controls all agents in the scene and is fine-tuned with
+      GRPO using a realism metric as the reward.
     people: [sangyoon-kim]
     media:
       - src: ../../assets/research/multi-agent-simulation.gif
         alt: An intersection seen from above, with the logged future on the left and 32 simulated joint rollouts of vehicles, pedestrians and cyclists on the right
 
-  - title: End-to-end driving from cameras
+  - title: End-to-end driving
     tags: [End-to-End Driving, Multi-Camera BEV, Neural Rendering, On-Policy Distillation]
     text: >-
-      A policy drives from cameras alone, learning from a privileged teacher that labels every state
-      the student visits in closed loop.
+      A multi-camera BEV driving policy is trained by on-policy distillation from a privileged-state
+      teacher, with closed-loop training and evaluation on neural-rendered scenes.
     people: [sangyoon-kim]
     media:
       - src: ../../assets/research/camera-e2e-driving.gif
@@ -35,11 +35,12 @@ projects:
       - src: ../../assets/research/on-policy-distillation.gif
         alt: The same start state driven by two students; the off-policy student hits the car ahead, the on-policy student keeps its distance
 
-  - title: Learning what to measure
+  - title: RL-based LiDAR point selection for SLAM and Gaussian splatting
     tags: [Reinforcement Learning, LiDAR, SLAM, Gaussian Splatting]
     text: >-
-      An RL agent learns which LiDAR points are worth keeping, so that SLAM stays accurate and
-      Gaussian-splatting maps stay compact.
+      An RL agent determines the number of LiDAR points retained in each scan region, rewarded by
+      the SLAM estimation error, and reduces the size of LiDAR Gaussian-splatting maps while
+      preserving reconstruction quality.
     people: [jisub-kwak]
     media:
       - src: ../../assets/research/learned-point-selection-slam.gif

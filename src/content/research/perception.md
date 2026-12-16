@@ -6,8 +6,8 @@ projects:
   - title: Multi-sensor BEV 3D detection and tracking
     tags: [LiDAR-Camera Fusion, BEV Representation, 3D Object Detection, Multi-Object Tracking]
     text: >-
-      LiDAR and camera features are fused in a bird's-eye view to detect and track objects in 3D, on
-      our own vehicle.
+      LiDAR and multi-camera features are fused in a shared BEV representation for 3D object
+      detection and multi-object tracking, deployed on our test vehicle.
     people: [yunyoung-kook]
     media:
       - src: ../../assets/research/bev-fusion-detection.gif
@@ -16,8 +16,8 @@ projects:
   - title: Visibility-aware online local map construction
     tags: [Online HD Map Construction, Observability Estimation, Temporal Memory, Map Prior Fusion]
     text: >-
-      Lane dividers, crosswalks and road boundaries are mapped online from cameras, trusting the
-      images where the road is visible and memory and map priors where it is hidden.
+      Lane dividers, crosswalks and road boundaries are predicted online from surround-view cameras,
+      weighting current observations by estimated visibility against temporal memory and map priors.
     people: [yunyoung-kook]
     media:
       - src: ../../assets/research/local-map-construction.gif

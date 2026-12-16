@@ -70,7 +70,7 @@ showcase:
     area: reinforcement-learning
   - src: ../../assets/research/on-vehicle-virtual-traffic.gif
     alt: Front camera view above the cabin of the test car, with the planner's bird's-eye view of the simulated vehicles around it
-    caption: On-vehicle testing with virtual traffic
+    caption: Real-vehicle validation with virtual traffic
     area: autonomy-behaviors
   - src: ../../assets/home/test-vehicle.jpg
     alt: The lab's test vehicle with roof-mounted sensors
