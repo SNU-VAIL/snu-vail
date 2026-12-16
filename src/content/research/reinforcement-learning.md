@@ -4,6 +4,7 @@ summary: Reinforcement learning in closed loop, for driving policies, traffic ag
 order: 2
 projects:
   - title: Closed-loop reinforcement learning
+    tags: [Closed-Loop RL, GRPO, nuPlan, Action Tokens]
     text: >-
       A token-based driving policy is trained by behavior cloning, then fine-tuned with GRPO in a
       closed-loop nuPlan simulator. The reward is the closed-loop driving score, and advantages are
@@ -16,6 +17,7 @@ projects:
         caption: "One start state, 16 sampled rollouts: behavior cloning (left) and after closed-loop GRPO (right)."
 
   - title: Multi-agent traffic simulation
+    tags: [Sim Agents, Multi-Agent RL, WOSAC 2025, Waymo Open Motion]
     text: >-
       One decentralized token policy drives every vehicle, pedestrian and cyclist in the scene. It is
       trained by behavior cloning, then by GRPO with the official realism metric as reward.
@@ -27,11 +29,11 @@ projects:
         caption: "Logged future (left) and 32 simulated joint rollouts (right); every agent is driven by the policy."
 
   - title: End-to-end driving from cameras
+    tags: [End-to-End Driving, Multi-Camera BEV, Neural Rendering, On-Policy Distillation]
     text: >-
       A student policy drives from five cameras through a BEV encoder and outputs a 4 s plan as action
-      tokens. It is distilled on neural-rendered scenes from a privileged teacher trained with
-      closed-loop GRPO; in on-policy distillation the student drives and the teacher labels every state
-      it visits.
+      tokens. It is distilled from a privileged teacher trained with closed-loop GRPO: the student
+      drives, and the teacher labels every state it visits.
     result: "[Innovation Prize](https://huggingface.co/spaces/nvidia/AlpasimE2EClosedLoopChallenge2026), AlpaSim End-to-End Closed-Loop Challenge 2026 (nuPlan track)."
     people: [sangyoon-kim]
     media:
@@ -43,6 +45,7 @@ projects:
         caption: "Same start state: the off-policy student collides; the on-policy student keeps its distance."
 
   - title: Learning what to measure
+    tags: [Reinforcement Learning, LiDAR, SLAM, Gaussian Splatting]
     text: >-
       An RL agent decides how many LiDAR points to keep in each region of the scan. It learns inside
       the loop of an unmodified SLAM system, rewarded by the estimator's own error, and in front of

@@ -38,6 +38,71 @@ focus:
 
 poster_url: https://docs.google.com/presentation/d/1AnORlOhOV014hzADN0-2PfqsoBTNJa_AgFjU4_BQKVg/edit?usp=sharing
 
+# Home page, figures under the lab name: one per research line, linked to its area on the Research page.
+# The first one is shown large.
+showcase:
+  - src: ../../assets/home/closed-loop-rl.gif
+    alt: Bird's-eye views of two scenes in a closed-loop driving simulator, with 16 rollouts of the ego vehicle each, crashes marked where they happen
+    caption: Closed-loop reinforcement learning
+    area: reinforcement-learning
+  - src: ../../assets/research/multi-agent-simulation.gif
+    alt: An intersection seen from above, with the logged future on the left and 32 simulated joint rollouts of vehicles, pedestrians and cyclists on the right
+    caption: Multi-agent traffic simulation
+    area: reinforcement-learning
+  - src: ../../assets/research/camera-e2e-driving.gif
+    alt: Five camera views around the vehicle above a bird's-eye view showing detected vehicles, the drivable area, the route and the planned path
+    caption: End-to-end driving
+    area: reinforcement-learning
+  - src: ../../assets/research/prediction-aware-planning.gif
+    alt: Bird's-eye view of a left turn at a junction, with candidate trajectories, predicted motion of other vehicles and the selected plan
+    caption: Prediction-aware motion planning
+    area: autonomy-behaviors
+  - src: ../../assets/home/vla-zero-shot.gif
+    alt: Front camera view in Gwanak-gu with the driver's path and a vision-language-action model's path, and the model's reasoning written below
+    caption: Vision-language-action models
+    area: vision-language-action
+  - src: ../../assets/research/bev-fusion-detection.gif
+    alt: Six camera views around the vehicle above the LiDAR point cloud with 3D boxes around the surrounding vehicles, on a campus road
+    caption: Perception
+    area: perception
+  - src: ../../assets/home/lidar-mapping.gif
+    alt: A LiDAR map of a roundabout built from RL-selected points, growing as the vehicle drives
+    caption: Localization and mapping
+    area: reinforcement-learning
+  - src: ../../assets/research/on-vehicle-virtual-traffic.gif
+    alt: Front camera view above the cabin of the test car, with the planner's bird's-eye view of the simulated vehicles around it
+    caption: On-vehicle testing with virtual traffic
+    area: autonomy-behaviors
+  - src: ../../assets/home/test-vehicle.jpg
+    alt: The lab's test vehicle with roof-mounted sensors
+    caption: Test vehicle
+    area: autonomy-behaviors
+
+# Home page, "Recent Achievements", newest first. Same facts as the news files, in short form.
+highlights:
+  - date: 2026-11
+    title: "[NVIDIA AlpaSim E2E Closed-Loop Challenge 2026](https://huggingface.co/spaces/nvidia/AlpasimE2EClosedLoopChallenge2026)"
+    text: Innovation Prize and 3rd place in the nuPlan track; 2nd place in the PAI-AV track.
+    media:
+      - src: ../../assets/home/alpasim-nuplan-student.gif
+        alt: Bird's-eye view and front camera of a camera-based student policy driving in AlpaSim
+        caption: nuPlan track
+      - src: ../../assets/home/alpasim-pai-av.gif
+        alt: Front camera view in a tunnel with the model's plan and its reasoning, from the PAI-AV track
+        caption: PAI-AV track
+  - date: 2026-07
+    title: Waymo vision-based end-to-end driving challenge
+    text: Ranked 1st in spotlight scenarios (leaderboard as of July 7).
+  - date: 2026-07
+    title: IEEE CDC 2026
+    text: "Paper accepted: Predictive Safety Filter for Multi-Modal Learned Policies."
+    media:
+      - src: ../../assets/home/cdc-safety-filter.png
+        alt: A multi-modal policy's trajectories, the safety constraints and the filtered trajectory on a road map
+  - date: 2026-03
+    title: VAIL launched at Seoul National University
+    text: Nine Ph.D. students joined the lab.
+
 # Home page, "Sponsored by", in order
 sponsors:
   - Hyundai Motor Company

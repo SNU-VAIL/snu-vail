@@ -157,6 +157,8 @@ const research = defineCollection({
             z
               .object({
                 title: z.string(),
+                /** Keywords from the lab slides, shown as chips above the title. */
+                tags: z.array(z.string()).max(5).default([]),
                 /** One to three sentences. **bold** and [links](https://…) work. */
                 text: z.string(),
                 /** Optional one-line result, award or benchmark number. */
@@ -211,25 +213,53 @@ const conferences = defineCollection({
 
 const settings = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/settings' }),
-  schema: z
-    .object({
-      name: z.string(),
-      short_name: z.string(),
-      name_ko: z.string(),
-      university: z.string(),
-      department: z.string(),
-      url: url,
-      tagline: z.string(),
-      about: z.object({ en: z.string(), ko: z.string() }),
-      focus: z
-        .array(z.object({ title: z.string(), detail: z.string().optional(), area: z.enum(AREAS).optional() }))
-        .min(1),
-      poster_url: url.optional(),
-      sponsors: z.array(z.string()).default([]),
-      contact: z.object({ email: z.email(), address: z.string() }),
-      github: url.optional(),
-    })
-    .strict(),
+  schema: ({ image }) =>
+    z
+      .object({
+        name: z.string(),
+        short_name: z.string(),
+        name_ko: z.string(),
+        university: z.string(),
+        department: z.string(),
+        url: url,
+        tagline: z.string(),
+        about: z.object({ en: z.string(), ko: z.string() }),
+        focus: z
+          .array(z.object({ title: z.string(), detail: z.string().optional(), area: z.enum(AREAS).optional() }))
+          .min(1),
+        poster_url: url.optional(),
+        sponsors: z.array(z.string()).default([]),
+        contact: z.object({ email: z.email(), address: z.string() }),
+        github: url.optional(),
+        /** Home page, under the lab name: one figure per research line, linked to its area. */
+        showcase: z
+          .array(
+            z
+              .object({ src: image(), alt: z.string(), caption: z.string(), area: z.enum(AREAS).optional() })
+              .strict(),
+          )
+          .default([]),
+        /**
+         * Home page, "Recent Achievements": a few results with figures, newest first.
+         * Facts must match the news files; this is the illustrated short form.
+         */
+        highlights: z
+          .array(
+            z
+              .object({
+                date: yearMonth,
+                title: z.string(),
+                text: z.string(),
+                media: z
+                  .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }).strict())
+                  .max(2)
+                  .default([]),
+              })
+              .strict(),
+          )
+          .default([]),
+      })
+      .strict(),
 })
 
 /** Free-form prose pages (e.g. join.md). */

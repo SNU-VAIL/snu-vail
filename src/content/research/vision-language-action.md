@@ -4,11 +4,11 @@ summary: Vision-language-action models that reason about a scene in words before
 order: 3
 projects:
   - title: How much should a model trust its own reasoning?
+    tags: [Vision-Language-Action, Reasoning, Driving, Manipulation]
     text: >-
       A VLA model explains the scene in words, then plans from that explanation, so a wrong explanation
-      leads to a wrong plan. We train a small controller that decides how much the model relies on its
-      own reasoning while it generates each action, without retraining the model. The same method works
-      for driving and robot manipulation.
+      leads to a wrong plan. A small controller decides how much the model relies on its own reasoning
+      for each action, without retraining the model. It works for driving and robot manipulation.
     people: [dabin-seo]
     media:
       - src: ../../assets/research/vla-reasoning-closed-loop.gif
