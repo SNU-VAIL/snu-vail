@@ -43,7 +43,7 @@ const period = years.length ? [...new Set([Math.min(...years), Math.max(...years
 <Base title="Upcoming Conferences" description="Upcoming robotics, computer vision, machine learning and control conferences, with dates, locations and paper deadlines.">
   <PageHeader title={`Upcoming Conferences ${period}`.trim()} />
 
-  <div class="wrap space-y-20">
+  <div class="wrap mt-14 space-y-20 sm:mt-16">
     {
       sections.map(({ season, categories }) => (
         <section class="section" aria-labelledby={`s-${seasonKey(season)}`}>
@@ -56,7 +56,7 @@ const period = years.length ? [...new Set([Math.min(...years), Math.max(...years
                   {cat.items.map((c) => (
                     <li data-end={c.data.event_end ?? c.data.event_start ?? ''}>
                       <a href={c.data.url} rel="noopener noreferrer" class="group">
-                        <span class="font-medium text-ink group-hover:text-snu">{c.data.name} {c.data.year}</span>
+                        <span class="font-semibold text-ink group-hover:text-signal">{c.data.name} {c.data.year}</span>
                         <span>: {eventText(c.data.event_start, c.data.event_end)} / {c.data.location ?? 'TBD'} / Papers Due {deadlineText(c.data.paper_deadline, c.data.deadline_tz)}</span>
                       </a>
                     </li>

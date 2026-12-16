@@ -6,8 +6,8 @@ interface Props {
 const { title, intro } = Astro.props
 ---
 
-<div class="wrap pt-16 pb-14 sm:pt-24 sm:pb-20">
-  <h1 class="text-[2.5rem] leading-[1.05] tracking-[-0.02em] sm:text-[3.75rem]">{title}</h1>
-  {intro && <p class="mt-5 max-w-[56ch] text-lg text-muted">{intro}</p>}
+<div class="wrap pt-14 pb-2 sm:pt-20">
+  <h1 class="text-[2.25rem] leading-[1.1] sm:text-[3rem]">{title}</h1>
+  {intro && <p class="mt-4 max-w-[56ch] text-lg text-muted">{intro}</p>}
   <slot />
 </div>

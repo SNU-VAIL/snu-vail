@@ -28,7 +28,7 @@ const position = (p: Person) =>
 
   {
     pi.map((p) => (
-      <section id={p.id} class="wrap grid gap-10 md:grid-cols-[17rem_1fr] md:gap-16" aria-labelledby={`n-${p.id}`}>
+      <section id={p.id} class="wrap mt-14 grid gap-10 md:grid-cols-[17rem_1fr] md:gap-16 sm:mt-16" aria-labelledby={`n-${p.id}`}>
         <Portrait person={p} widths={[320, 640]} sizes="(min-width: 768px) 17rem, 100vw" aspect="4 / 5" class="max-w-[20rem]" />
         <div>
           <h2 id={`n-${p.id}`} class="text-[2rem] leading-tight tracking-[-0.015em]">
@@ -36,7 +36,7 @@ const position = (p: Person) =>
             {p.data.name.ko && <span class="mx-2 text-line">|</span>}
             {p.data.name.en}
           </h2>
-          <p class="mt-1 text-lg text-ink">{p.data.title}</p>
+          <p class="mt-2 text-body">{p.data.title}</p>
 
           <div class="mt-9 grid gap-9 lg:grid-cols-2">
             {p.data.experience.length > 0 && (
@@ -77,18 +77,19 @@ const position = (p: Person) =>
     ))
   }
 
-  <section class="wrap mt-24" aria-label="Members">
-    <ul class="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line pt-12 sm:grid-cols-3 lg:grid-cols-4">
+  <section class="wrap mt-24" aria-labelledby="h-members">
+    <h2 id="h-members" class="section-title mb-8">Members</h2>
+    <ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
       {
         members.map((p) => (
-          <li id={p.id} class="scroll-mt-24">
+          <li id={p.id} class="scroll-mt-24 rounded-[var(--radius-screen)] target:outline-2 target:outline-offset-8 target:outline-signal">
             <Portrait person={p} widths={[240, 480]} sizes="(min-width: 1024px) 17rem, (min-width: 640px) 30vw, 45vw" />
-            <h2 class="mt-4 font-sans text-[1.0625rem] leading-snug font-medium text-ink">
+            <h3 class="mt-4 font-sans text-[1.0625rem] leading-snug font-semibold text-ink">
               {p.data.name.ko && <span class="ko font-normal">{p.data.name.ko}</span>}
               {p.data.name.ko && <span class="mx-1.5 font-normal text-line">|</span>}
               {p.data.name.en}
-              {p.data.badge && <span class="ko ml-1 font-normal text-muted">({p.data.badge})</span>}
-            </h2>
+              {p.data.badge && <span class="ko ml-1.5 text-sm font-normal text-muted">({p.data.badge})</span>}
+            </h3>
             <p class="mt-0.5 text-sm text-muted">{position(p)}</p>
             {p.data.email && (
               <p class="mt-2 text-sm break-all">

@@ -19,51 +19,104 @@ for (const a of areas)
 <Base title="Research" description="Research areas of the Vehicle Autonomy & Intelligence Lab: autonomy behaviors, reinforcement learning, vision-language-action models, perception, and vehicle dynamics and control.">
   <PageHeader title="Research" />
 
-  <div class="wrap space-y-24 sm:space-y-28">
+  <!-- Area navigation, sticky under the site header. -->
+  <nav aria-label="Research areas" class="sticky top-16 z-30 mt-8 border-b border-line bg-white/90 backdrop-blur-md">
+    <ul class="wrap flex gap-6 overflow-x-auto text-[0.9375rem] [scrollbar-width:none]">
+      {
+        areas.map((a) => (
+          <li class="shrink-0">
+            <a href={`#${a.id}`} data-area={a.id} class="area-link -mb-px block border-b-2 border-transparent py-3 text-muted transition-colors hover:text-ink">
+              {a.data.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="wrap space-y-24 pt-14 sm:space-y-28 sm:pt-16">
     {
       areas.map((area) => (
-        <section id={area.id} class="section scroll-mt-24" aria-labelledby={`h-${area.id}`}>
-          <h2 id={`h-${area.id}`} class="section-title">{area.data.title}</h2>
-          <div>
-            {area.data.summary && <p class="max-w-[48rem] text-xl leading-[1.5] text-ink">{area.data.summary}</p>}
+        <section id={area.id} class="scroll-mt-32" aria-labelledby={`h-${area.id}`}>
+          <header>
+            <h2 id={`h-${area.id}`} class="text-[1.875rem] leading-[1.15] sm:text-[2.25rem]">
+              {area.data.title}
+            </h2>
+            {area.data.summary && <p class="mt-3 max-w-[62ch] text-[1.0625rem] leading-[1.55] text-muted">{area.data.summary}</p>}
+          </header>
 
-            {area.data.figures.length > 0 && (
-              <div class:list={['grid gap-x-6 gap-y-8', area.data.summary && 'mt-8', area.data.figures.length > 1 ? 'md:grid-cols-2' : 'md:max-w-[calc(50%-0.75rem)]']}>
+          {area.data.projects.length > 0 && (
+            <div class="mt-8 divide-y divide-line border-t border-line">
+              {area.data.projects.map((p) => (
+                <ResearchProject project={p} people={people} pubs={pubs} members={members} />
+              ))}
+            </div>
+          )}
+
+          {area.data.figures.length > 0 && (
+            <div class="mt-8">
+              <div class:list={['grid gap-4', area.data.figures.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:max-w-[32rem]']}>
                 {area.data.figures.map((f) => (
                   <figure>
-                    <a href={f.src.src} class="flex aspect-[16/10] items-center justify-center bg-figure p-5">
-                      <Image src={f.src} alt={f.alt} widths={[480, 960, 1440]} sizes="(min-width: 1024px) 28rem, 100vw" class="h-full w-full object-contain mix-blend-multiply" />
+                    <a href={f.src.src} class="screen-light flex aspect-[4/3] items-center justify-center p-4 transition-shadow hover:shadow-[0_0_0_1px_#c9cdd8]">
+                      <Image src={f.src} alt={f.alt} widths={[480, 960]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="h-full w-full object-contain" />
                     </a>
-                    {f.caption && <figcaption class="mt-2.5 text-sm text-ink">{f.caption}</figcaption>}
+                    {f.caption && <figcaption class="mt-2 text-[0.8125rem] text-muted">{f.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
-            )}
+            </div>
+          )}
 
-            {area.data.projects.length > 0 && (
-              <div class:list={['space-y-16', (area.data.summary || area.data.figures.length > 0) && 'mt-10']}>
-                {area.data.projects.map((p) => (
-                  <ResearchProject project={p} people={people} pubs={pubs} members={members} />
-                ))}
-              </div>
-            )}
-
-            {area.data.papers.length > 0 && (
-              <div class="mt-12">
-                <h3 class="label">Selected papers</h3>
+          {area.data.papers.length > 0 && (
+            <details class="group mt-8 border-y border-line">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                <span class="font-semibold text-ink">Selected papers</span>
+                <span class="text-sm text-muted">
+                  <span class="group-open:hidden">Show {area.data.papers.reduce((s, g) => s + g.keys.length, 0)}</span>
+                  <span class="hidden group-open:inline">Hide</span>
+                </span>
+              </summary>
+              <div class="pb-5">
                 {area.data.papers.map((g) => (
-                  <div class="mt-4">
-                    {g.group && <h4 class="serif text-lg text-snu">{g.group}</h4>}
+                  <div class="mt-3">
+                    {g.group && <h4 class="text-base font-semibold text-ink">{g.group}</h4>}
                     <ul class="mt-1 divide-y divide-line">
                       {g.keys.map((k) => <PubItem pub={pubs.get(k)!} members={members} variant="cite" />)}
                     </ul>
                   </div>
                 ))}
               </div>
-            )}
-          </div>
+            </details>
+          )}
         </section>
       ))
     }
   </div>
 </Base>
+
+<style>
+  .area-link[aria-current='true'] {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  // Mark the area in view in the sticky navigation.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.area-link')].map((a) => [a.dataset.area, a]))
+  const seen = new Map<string, boolean>()
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) seen.set(e.target.id, e.isIntersecting)
+      const current = [...links.keys()].find((id) => id && seen.get(id))
+      links.forEach((a, id) => a.setAttribute('aria-current', String(id === current)))
+      const a = current && links.get(current)
+      const bar = a && a.closest('ul')
+      if (a && bar) bar.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' })
+    },
+    { rootMargin: '-30% 0px -60% 0px' },
+  )
+  document.querySelectorAll('main section[id]').forEach((s) => io.observe(s))
+</script>

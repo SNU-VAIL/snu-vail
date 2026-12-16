@@ -1,8 +1,9 @@
 ---
 /**
- * One project on the Research page: GIFs or figures on the left, title,
- * description, result and people on the right. Same shape as an
- * "image + text" section in Google Sites, so the page can be mirrored there.
+ * One project on the Research page: the GIFs on one side; keywords, title, a
+ * short description, the result and the people on the other.
+ * Same shape as an "image + text" section in Google Sites, so the page can be
+ * mirrored there.
  */
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
@@ -15,50 +16,73 @@ interface Props {
   people: Map<string, CollectionEntry<'people'>>
   pubs: Map<string, CollectionEntry<'publications'>>
   members: Set<string>
+  /** Put the media on the right (alternating rows). */
+  flip?: boolean
 }
-const { project: p, people, pubs, members } = Astro.props
+const { project: p, people, pubs, members, flip = false } = Astro.props
 const who = p.people.map((r) => people.get(r.id)!).filter(Boolean)
 const papers = p.papers.map((r) => pubs.get(r.id)!).filter(Boolean)
+// Two clips side by side when both are not much wider than tall; otherwise stacked.
+const sideBySide = p.media.length === 2 && p.media.every((m) => m.src.width / m.src.height < 2)
 ---
 
 <article
-  class="grid gap-y-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-3 lg:[grid-template-areas:'media_title'_'media_body']"
+  class:list={[
+    'grid items-start gap-y-6 py-10 lg:gap-x-12',
+    flip ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]' : 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]',
+  ]}
 >
-  <!-- Title first in the source so phones read title, GIF, text; wide screens put the GIF on the left. -->
-  <h3 class="serif text-[1.375rem] leading-snug text-snu lg:pt-1 lg:[grid-area:title]">{p.title}</h3>
-  <div class="space-y-6 lg:[grid-area:media]">
+  <div class:list={['grid gap-3', sideBySide && 'sm:grid-cols-2', flip && 'lg:order-2']}>
     {
       p.media.map((m) => (
         <figure>
-          <Image
-            src={m.src}
-            alt={m.alt}
-            format="webp"
-            quality={70}
-            widths={[640, 960]}
-            sizes="(min-width: 1024px) 31rem, 100vw"
-            class="h-auto w-full ring-1 ring-line"
-          />
-          {m.caption && <figcaption class="mt-2.5 text-sm text-muted">{m.caption}</figcaption>}
+          <div class="screen">
+            <Image
+              src={m.src}
+              alt={m.alt}
+              format="webp"
+              quality={72}
+              widths={sideBySide ? [480, 720] : [640, 960]}
+              sizes={sideBySide ? '(min-width: 1024px) 20rem, (min-width: 640px) 50vw, 100vw' : '(min-width: 1024px) 40rem, 100vw'}
+              loading="lazy"
+              class="h-auto w-full"
+            />
+          </div>
+          {m.caption && <figcaption class="mt-2 text-[0.8125rem] leading-[1.5] text-muted">{m.caption}</figcaption>}
         </figure>
       ))
     }
   </div>
-  <div class="lg:[grid-area:body]">
-    <p set:html={inlineMd(p.text)} />
-    {p.result && <p class="mt-3 text-ink" set:html={inlineMd(p.result)} />}
+
+  <div class:list={[flip && 'lg:order-1']}>
+    <h3 class="text-[1.375rem] leading-[1.25] font-bold">{p.title}</h3>
+    {
+      p.tags.length > 0 && (
+        <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Keywords">
+          {p.tags.map((t) => (
+            <li class="chip">{t}</li>
+          ))}
+        </ul>
+      )
+    }
+    <p class="mt-4 text-[0.96875rem] leading-[1.7] text-body" set:html={inlineMd(p.text)} />
+    {p.result && <p class="result mt-4 text-[0.96875rem]" set:html={inlineMd(p.result)} />}
     {
       who.length > 0 && (
-        <p class="mt-4 text-sm text-muted">
-          {who.map((w, i) => (
-            <>
-              {i > 0 && ', '}
-              <a class="hover:text-ink" href={href(`/people/#${w.id}`)}>
+        <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+          {who.map((w) => (
+            <li>
+              <a href={href(`/people/#${w.id}`)} class="flex items-center gap-2 text-sm text-body hover:text-ink">
+                {w.data.photo ? (
+                  <Image src={w.data.photo} alt="" width={48} height={48} class="h-6 w-6 rounded-full object-cover" style={`object-position:${w.data.photo_position}`} />
+                ) : (
+                  <span class="h-6 w-6 rounded-full bg-figure" />
+                )}
                 {w.data.name.en}
               </a>
-            </>
+            </li>
           ))}
-        </p>
+        </ul>
       )
     }
     {

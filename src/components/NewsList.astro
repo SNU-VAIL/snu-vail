@@ -20,15 +20,17 @@ for (const entry of items) {
 <ol>
   {
     groups.map((g, i) => (
-      <li class:list={['grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[6rem_1fr]', i > 0 && 'border-t border-line']}>
-        <time datetime={g.date} class="serif pt-px text-base text-snu">
+      <li class:list={['grid gap-x-8 gap-y-2 py-5 sm:grid-cols-[6rem_1fr]', i > 0 && 'border-t border-line']}>
+        <time datetime={g.date} class="pt-0.5 text-sm font-medium text-ink">
           {dotDate(g.date)}
         </time>
-        <ul class="space-y-2">
+        <ul class="space-y-3">
           {g.items.map(({ entry, Content }) => (
-            <li class:list={['max-w-[72ch]', entry.data.highlight ? 'text-ink' : 'text-body']}>
-              <span class="sr-only">{KIND[entry.data.kind]}: </span>
-              <div class="prose-vail [&_p]:m-0">
+            <li class:list={['grid max-w-[78ch] grid-cols-[3.75rem_1fr] items-baseline gap-x-3', entry.data.highlight ? 'text-ink' : 'text-body']}>
+              <span class="text-[0.8125rem] text-muted">
+                {KIND[entry.data.kind]}
+              </span>
+              <div class:list={['prose-vail [&_p]:m-0', entry.data.highlight && 'font-medium']}>
                 <Content />
               </div>
             </li>

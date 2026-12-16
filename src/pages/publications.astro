@@ -13,7 +13,7 @@ const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a)
 <Base title="Publications" description="Papers from the Vehicle Autonomy & Intelligence Lab, Seoul National University.">
   <PageHeader title="Publications" />
 
-  <div class="wrap space-y-20">
+  <div class="wrap mt-14 space-y-20 sm:mt-16">
     {
       years.map((y) => (
         <section class="section" aria-labelledby={`y${y}`}>

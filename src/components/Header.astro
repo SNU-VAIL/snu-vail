@@ -15,26 +15,25 @@ const here = Astro.url.pathname
 const isHere = (p: string) => (p === '/' ? here === href('/') : here.startsWith(href(p)))
 ---
 
-<header class="relative z-20 border-b border-line bg-white">
-  <div class="wrap flex h-[4.5rem] items-center justify-between gap-6">
-    <a href={href('/')} class="flex items-center gap-3.5" aria-label="VAIL, Vehicle Autonomy & Intelligence Lab, home">
-      <Image src={emblem} alt="" width={36} loading="eager" class="h-[37px] w-[36px]" />
-      <span class="serif text-[1.625rem] leading-none font-semibold tracking-[-0.01em]">VAIL</span>
-      <span class="hidden h-8 w-px bg-line lg:block" aria-hidden="true"></span>
-      <span class="hidden text-[0.8125rem] leading-[1.3] text-muted lg:block">
+<header class="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur-md">
+  <div class="wrap flex h-16 items-center justify-between gap-6">
+    <a href={href('/')} class="flex items-center gap-3" aria-label="VAIL, Vehicle Autonomy & Intelligence Lab, home">
+      <Image src={emblem} alt="" width={30} loading="eager" class="h-[31px] w-[30px]" />
+      <span class="text-[1.125rem] leading-none font-bold tracking-[-0.02em] text-ink">VAIL</span>
+      <span class="hidden border-l border-line pl-3 text-[0.75rem] leading-[1.3] text-muted xl:block">
         Vehicle Autonomy &amp; Intelligence Lab<br />Seoul National University
       </span>
     </a>
 
-    <nav aria-label="Main" class="hidden self-stretch md:block">
-      <ul class="flex h-full items-stretch gap-7 text-[0.9375rem]">
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-7 text-[0.9375rem]">
         {
           nav.map((n) => (
-            <li class="flex">
+            <li>
               <a
                 href={href(n.path)}
                 aria-current={isHere(n.path) ? 'page' : undefined}
-                class="-mb-px flex items-center border-b-2 border-transparent text-body hover:text-snu aria-[current=page]:border-snu aria-[current=page]:text-snu"
+                class="block py-1 text-muted transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
               >
                 {n.label}
               </a>
@@ -45,15 +44,15 @@ const isHere = (p: string) => (p === '/' ? here === href('/') : here.startsWith(
     </nav>
 
     <details class="group md:hidden">
-      <summary class="cursor-pointer list-none py-1.5 text-sm text-ink [&::-webkit-details-marker]:hidden">
+      <summary class="cursor-pointer list-none rounded-lg px-3 py-1.5 text-sm text-ink ring-1 ring-line [&::-webkit-details-marker]:hidden">
         <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
       </summary>
-      <nav aria-label="Main" class="absolute inset-x-0 top-[4.5rem] border-b border-line bg-white">
+      <nav aria-label="Main" class="absolute inset-x-0 top-16 border-b border-line bg-white">
         <ul class="wrap py-2">
           {
             nav.map((n) => (
               <li class="border-b border-line last:border-0">
-                <a href={href(n.path)} aria-current={isHere(n.path) ? 'page' : undefined} class="block py-3.5 text-base text-ink aria-[current=page]:text-snu">
+                <a href={href(n.path)} aria-current={isHere(n.path) ? 'page' : undefined} class="block py-3.5 text-base text-body aria-[current=page]:font-semibold aria-[current=page]:text-ink">
                   {n.label}
                 </a>
               </li>

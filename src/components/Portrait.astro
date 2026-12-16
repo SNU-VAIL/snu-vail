@@ -25,12 +25,12 @@ const initials = name.en
       widths={widths}
       sizes={sizes}
       formats={['avif', 'webp']}
-      class:list={['w-full bg-line object-cover', cls]}
+      class:list={['w-full rounded-[var(--radius-screen)] bg-line object-cover', cls]}
       style={`aspect-ratio:${aspect};object-position:${photo_position}`}
     />
   ) : (
     <div
-      class:list={['flex w-full items-center justify-center bg-figure text-2xl text-muted', cls]}
+      class:list={['flex w-full items-center justify-center rounded-[var(--radius-screen)] bg-figure text-2xl text-muted', cls]}
       style={`aspect-ratio:${aspect}`}
       aria-hidden="true"
     >

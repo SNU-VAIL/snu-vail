@@ -1,8 +1,9 @@
 ---
+import { Image } from 'astro:assets'
 import { getEntry, render } from 'astro:content'
 import NewsList from '../components/NewsList.astro'
 import Base from '../layouts/Base.astro'
-import { getNews, getSite, href, inlineMd } from '../lib/site'
+import { dotDate, getNews, getSite, href, inlineMd } from '../lib/site'
 
 const site = await getSite()
 const news = await getNews()
@@ -17,41 +18,126 @@ const { Content: Join } = await render(join)
 ---
 
 <Base>
-  <section class="wrap pt-20 pb-24 sm:pt-28 sm:pb-32" aria-labelledby="title">
-    <h1 id="title" class="max-w-[15ch] text-[clamp(2.75rem,6.6vw,5.5rem)] leading-[1.0] tracking-[-0.025em]">
-      Vehicle Autonomy &amp; Intelligence Lab
-    </h1>
-    <p class="ko serif mt-8 text-[1.375rem] text-ink" lang="ko">{site.name_ko}</p>
-    <p class="mt-1.5 text-base text-muted">{site.department}, {site.university}</p>
+  <section class="wrap pt-14 sm:pt-20" aria-labelledby="title">
+    <h1 id="title" class="max-w-[22ch] text-[2.25rem] leading-[1.12] sm:text-[3.25rem]">{site.name}</h1>
+    <p class="mt-4 text-lg text-body">
+      <span class="ko" lang="ko">{site.name_ko}</span>
+      <span class="mx-2 text-line" aria-hidden="true">|</span>{site.department}, {site.university}
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={href('/research/')}>See our research</a>
+      <a class="btn btn-secondary" href={href('/#prospective-students')}>Join the lab</a>
+    </div>
+
+    {
+      site.showcase.length > 0 && (
+        <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-14 lg:grid-cols-3" aria-label="Research">
+          {site.showcase.map((s, i) => (
+            <li>
+              <a href={href(s.area ? `/research/#${s.area}` : '/research/')} class="group block">
+                <span class="screen block">
+                  <Image
+                    src={s.src}
+                    alt={s.alt}
+                    format="webp"
+                    quality={72}
+                    widths={[360, 640, 800]}
+                    sizes="(min-width: 1024px) 23rem, 50vw"
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                    class="aspect-[16/10] w-full object-cover transition-opacity group-hover:opacity-90"
+                  />
+                </span>
+                <span class="mt-2.5 block text-sm text-body group-hover:text-ink">{s.caption}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </section>
 
-  <div class="wrap space-y-24 sm:space-y-28">
+  {
+    site.highlights.length > 0 && (
+      <section id="achievements" class="wrap mt-24 scroll-mt-20 sm:mt-28" aria-labelledby="h-achievements">
+        <h2 id="h-achievements" class="section-title">Recent Achievements</h2>
+        <ol class="mt-8 divide-y divide-line border-t border-line">
+          {site.highlights.map((h) => (
+            <li class="grid gap-x-10 gap-y-3 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <div>
+                <time datetime={h.date} class="text-sm text-muted">
+                  {dotDate(h.date)}
+                </time>
+                <p
+                  class="mt-1 text-[1.1875rem] leading-snug font-semibold text-ink [&_a]:text-ink [&_a]:underline [&_a]:decoration-line [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a]:hover:decoration-ink"
+                  set:html={inlineMd(h.title)}
+                />
+                <p class="result mt-3 text-[0.96875rem] font-normal" set:html={inlineMd(h.text)} />
+              </div>
+              {h.media.length > 0 && (
+                <div
+                  class:list={['grid items-start gap-3', h.media.length === 1 && 'max-w-[30rem]']}
+                  style={
+                    h.media.length > 1
+                      ? `grid-template-columns: ${h.media.map((m) => `${(m.src.width / m.src.height).toFixed(3)}fr`).join(' ')}`
+                      : undefined
+                  }
+                >
+                  {h.media.map((m) => (
+                    <figure>
+                      <div class={m.src.format === 'gif' ? 'screen' : 'screen-light'}>
+                        <Image
+                          src={m.src}
+                          alt={m.alt}
+                          format="webp"
+                          quality={72}
+                          widths={[480, 960]}
+                          sizes="(min-width: 1024px) 30rem, 100vw"
+                          class="h-auto w-full"
+                        />
+                      </div>
+                      {m.caption && <figcaption class="mt-2 text-xs text-muted">{m.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  <div class="wrap mt-24 space-y-24 sm:mt-28 sm:space-y-28">
     <section class="section" aria-labelledby="h-about">
       <h2 id="h-about" class="section-title">About Us</h2>
-      <div class="max-w-[46rem]">
-        <p class="ko text-[1.1875rem] leading-[1.75] text-ink" lang="ko" set:html={inlineMd(site.about.ko)} />
-        <p class="mt-6 text-[1.0625rem] leading-[1.7] text-body [&_strong]:font-medium [&_strong]:text-ink" set:html={inlineMd(site.about.en)} />
+      <div class="max-w-[48rem]">
+        <p class="ko text-[1.125rem] leading-[1.75] text-ink" lang="ko" set:html={inlineMd(site.about.ko)} />
+        <p class="mt-5 leading-[1.7] text-body [&_strong]:font-semibold [&_strong]:text-ink" set:html={inlineMd(site.about.en)} />
 
         <h3 class="label mt-10">Research fields:</h3>
-        <ol class="mt-3 border-t border-line">
+        <ul class="mt-2 divide-y divide-line border-y border-line">
           {
-            site.focus.map((f, i) => (
-              <li class="grid grid-cols-[2.25rem_1fr] border-b border-line py-3.5">
-                <span class="serif text-snu">({i + 1})</span>
-                <span>
+            site.focus.map((f) => {
+              const inner = (
+                <>
+                  <span class="font-medium text-ink">{f.title}</span>
+                  {f.detail && <span class="block text-sm text-muted sm:inline sm:before:mx-2 sm:before:text-line sm:before:content-['|']">{f.detail}</span>}
+                </>
+              )
+              return (
+                <li>
                   {f.area ? (
-                    <a href={href(`/research/#${f.area}`)} class="text-ink hover:text-snu">
-                      {f.title}
+                    <a href={href(`/research/#${f.area}`)} class="block py-3 hover:[&>span:first-child]:text-signal">
+                      {inner}
                     </a>
                   ) : (
-                    <span class="text-ink">{f.title}</span>
+                    <div class="py-3">{inner}</div>
                   )}
-                  {f.detail && <span class="text-body">: {f.detail}</span>}
-                </span>
-              </li>
-            ))
+                </li>
+              )
+            })
           }
-        </ol>
+        </ul>
         {
           site.poster_url && (
             <p class="mt-5 text-body">
@@ -64,23 +150,27 @@ const { Content: Join } = await render(join)
           site.sponsors.length > 0 && (
             <>
               <h3 class="label mt-10">Sponsored by:</h3>
-              <p class="mt-3 text-body">{site.sponsors.join(', ')}.</p>
+              <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-body">
+                {site.sponsors.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
             </>
           )
         }
       </div>
     </section>
 
-    <section id="news" class="section scroll-mt-24" aria-labelledby="h-news">
+    <section id="news" class="section scroll-mt-20" aria-labelledby="h-news">
       <h2 id="h-news" class="section-title">News</h2>
       <div class="-mt-5">
         <NewsList items={recent} />
         {
           older.length > 0 && (
-            <details class="group mt-2 border-t border-line">
-              <summary class="flex cursor-pointer list-none items-center gap-2 py-4 text-ink hover:text-snu [&::-webkit-details-marker]:hidden">
-                <span class="serif text-lg text-snu">Older News</span>
-                <span class="text-sm text-muted group-open:hidden">Show</span>
+            <details class="group border-t border-line">
+              <summary class="flex cursor-pointer list-none items-center gap-3 py-4 [&::-webkit-details-marker]:hidden">
+                <span class="font-semibold text-ink">Older News</span>
+                <span class="text-sm text-muted group-open:hidden">Show {older.length}</span>
                 <span class="hidden text-sm text-muted group-open:inline">Hide</span>
               </summary>
               <div class="border-t border-line">
@@ -92,10 +182,11 @@ const { Content: Join } = await render(join)
       </div>
     </section>
 
-    <section id="prospective-students" class="section scroll-mt-24" aria-labelledby="h-join">
+    <section id="prospective-students" class="section scroll-mt-20 rounded-[var(--radius-panel)] bg-paper px-6 py-10 sm:px-10 sm:py-12" aria-labelledby="h-join">
       <h2 id="h-join" class="section-title">Prospective Students</h2>
-      <div class="prose-vail text-body [&>p:first-child]:text-lg [&>p:first-child]:text-ink">
+      <div class="prose-vail [&>p:first-child]:text-lg [&>p:first-child]:text-ink">
         <Join />
+        <a class="btn btn-primary mt-3" href={`mailto:${site.contact.email}`}>Email {site.contact.email}</a>
       </div>
     </section>
   </div>

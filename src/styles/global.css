@@ -1,32 +1,28 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/ibm-plex-sans/wght.css';
-@import '@fontsource/ibm-plex-sans-kr/400.css';
-@import '@fontsource/ibm-plex-sans-kr/500.css';
-@import '@fontsource/ibm-plex-sans-kr/600.css';
-@import '@fontsource-variable/source-serif-4/opsz.css';
-@import '@fontsource/noto-serif-kr/500.css';
-@import '@fontsource/noto-serif-kr/600.css';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 /*
  * VAIL design tokens.
  *
- * Restraint first: white pages, black type, hairlines, and one accent taken
- * from SNU's institutional blue. No decorative graphics: the lab's own
- * figures and photos appear only where they belong (research, people). IBM Plex Sans has a matching Korean cut, so English and Korean set
- * in one family.
+ * Quiet on purpose: white pages, one typeface (Pretendard, English and
+ * Korean), one accent. The colour on the page comes from the lab's figures,
+ * which are mostly drawn on black and are shown in plain dark frames.
  */
 @theme {
-  --color-ink: #000000; /* headings */
-  --color-body: #24262b; /* running text */
-  --color-muted: #646a75; /* secondary text, 5.6:1 on white */
-  --color-line: #e3e5e9; /* hairlines */
-  --color-figure: #f3f4f6; /* figure backgrounds */
-  --color-snu: #0f0f70; /* SNU Blue, institutional */
-  --color-accent: #2741d4; /* links */
-  --color-alert: #b3261e; /* deadlines within two weeks */
+  --color-snu: #0f0f70; /* SNU Blue */
+  --color-signal: #2d48d6; /* links, current page; 6.6:1 on white */
+  --color-paper: #f7f8fa;
+  --color-ink: #0d0f17;
+  --color-body: #323644;
+  --color-muted: #646a7a; /* 5.4:1 on white */
+  --color-line: #e6e8ee;
+  --color-figure: #f3f4f7;
+  --color-accent: #2d48d6;
+  --color-alert: #c2261b;
 
-  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans KR', system-ui, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', 'Noto Serif KR', Georgia, serif;
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
@@ -42,6 +38,9 @@
   --text-2xl--line-height: 1.2;
   --text-3xl: 2.75rem;
   --text-3xl--line-height: 1.1;
+
+  --radius-screen: 10px;
+  --radius-panel: 14px;
 }
 
 @layer base {
@@ -52,6 +51,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     font-variant-numeric: tabular-nums;
+    scroll-behavior: smooth;
   }
   body {
     font-size: var(--text-base);
@@ -59,6 +59,7 @@
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    letter-spacing: -0.01em;
   }
   main {
     flex: 1;
@@ -67,22 +68,19 @@
   h2,
   h3 {
     color: var(--color-ink);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  /* Titles and section headings: serif, SNU Blue. */
   h1,
   h2,
-  .serif {
-    font-family: var(--font-serif);
-    font-optical-sizing: auto;
-    color: var(--color-snu);
-    font-weight: 500;
+  .serif,
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
   :lang(ko),
   .ko {
-    font-family: 'IBM Plex Sans KR', var(--font-sans);
     word-break: keep-all;
   }
   a {
@@ -90,20 +88,21 @@
     text-decoration: none;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
   ::selection {
-    background: #dbe1ff;
+    background: #dde3ff;
   }
 }
 
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 78rem;
+    max-width: 76rem;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
   @media (min-width: 640px) {
     .wrap {
@@ -111,31 +110,84 @@
     }
   }
 
+  /* A figure: rounded, with a hairline so white figures keep an edge. */
+  .screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-screen);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .screen-light {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: var(--radius-screen);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+
+  /* Keyword from the lab slides. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding-inline: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.78125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: var(--color-muted);
+    background: var(--color-figure);
+  }
+
+  /* A measured result or award. */
+  .result {
+    position: relative;
+    padding-left: 0.875rem;
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .result::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25em;
+    bottom: 0.25em;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--color-signal);
+  }
+  .result a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-line);
+  }
+  .result a:hover {
+    text-decoration-color: currentColor;
+  }
+
   /* Section with its heading in a left column on wide screens. */
   .section {
     display: grid;
-    gap: 1.5rem;
-    border-top: 1px solid var(--color-line);
-    padding-top: 2rem;
+    gap: 1.25rem;
   }
   @media (min-width: 900px) {
     .section {
-      grid-template-columns: 16rem 1fr;
+      grid-template-columns: 14rem 1fr;
       gap: 3rem;
     }
   }
   .section-title {
-    font-size: 1.75rem;
+    font-size: 1.625rem;
     line-height: 1.2;
-    letter-spacing: -0.01em;
   }
-  /* Small headings inside a section ("Selected papers", "Education"). */
   .label {
-    font-family: var(--font-sans);
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-ink);
-    letter-spacing: 0.01em;
+    letter-spacing: -0.005em;
   }
   /* Hidden marker text kept from the original site (white on white). */
   .canary {
@@ -143,16 +195,47 @@
     margin-left: 0.25em;
     user-select: text;
   }
+  .bg-paper .canary {
+    color: var(--color-paper);
+  }
 
   .text-link {
-    color: var(--color-accent);
+    color: var(--color-signal);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--color-signal) 30%, transparent);
   }
   .text-link:hover {
     text-decoration-color: currentColor;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: #2a2e3d;
+  }
+  .btn-secondary {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .btn-secondary:hover {
+    box-shadow: inset 0 0 0 1px #c9cdd8;
   }
 
   .prose-vail {
@@ -162,18 +245,18 @@
     margin-block: 0 1em;
   }
   .prose-vail h2 {
-    font-family: var(--font-sans);
     color: var(--color-ink);
     font-size: var(--text-base);
     font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: var(--text-base--line-height);
     margin-block: 1.8em 0.5em;
   }
-  .prose-vail a {
-    color: var(--color-accent);
+  .prose-vail a:not(.btn) {
+    color: var(--color-signal);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--color-signal) 30%, transparent);
   }
   .prose-vail strong {
     color: var(--color-ink);
@@ -186,6 +269,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
